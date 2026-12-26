@@ -1,0 +1,46 @@
+// Search for any tool, style, effect or size. Ctrl K on a computer, the magnifier on a phone.
+const Finder = (() => {
+  const $ = i => document.getElementById(i), MEM = 'inxpire-find'; let A = null, box = null, rows = [], at = 0, open = false, back = null;
+  // everyday words for things the app calls something else
+  const SAME = { music: 'sound effects', song: 'sound', audio: 'sound', voice: 'sound', bg: 'backdrop background', background: 'backdrop', wallpaper: 'backdrop', download: 'export', save: 'export', mp4: 'export video', video: 'export', render: 'export', gif: 'export gif', resize: 'size canvas', ratio: 'size canvas', dimension: 'size canvas', artboard: 'size', portrait: 'size 4:5', story: 'size 9:16', reel: 'size 9:16', tiktok: 'size 9:16', square: 'size 1:1', youtube: 'size 16:9', caption: 'text headline', title: 'headline text', words: 'text', type: 'text font', typography: 'font text', letters: 'font text', slow: 'speed length', slower: 'speed length', longer: 'length', shorter: 'length', fast: 'speed', faster: 'speed', time: 'length seconds', duration: 'length', seconds: 'length', watermark: 'logo brand', picture: 'image photo', photo: 'image picture', colour: 'color colour', color: 'colour color', dark: 'theme light', light: 'theme dark glow', beginner: 'easy view', simple: 'easy view', shine: 'light sweep glow', glow: 'glow neon', stroke: 'outline', border: 'outline', opacity: 'opacity see-through', transparent: 'opacity background', rotate: 'rotation turn', zoom: 'scale size', bigger: 'scale size', delete: 'remove', undo: 'undo back', shuffle: 'shuffle', random: 'shuffle', ai: 'claude ai', figma: 'open a design', psd: 'open a design', pdf: 'open a design', pixellab: 'open a design', snow: 'snowflakes snow winter', sequence: 'order', arrange: 'order', first: 'order' };
+  const flat = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9:%+ ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const mem = () => { try { return JSON.parse(localStorage.getItem(MEM)) || []; } catch (e) { return []; } }, keep = id => { try { localStorage.setItem(MEM, JSON.stringify([id, ...mem().filter(q => q !== id)].slice(0, 6))); } catch (e) { /* only a convenience */ } };
+
+  // every section and control on every page, read from the page itself so nothing is ever missing
+  function controls() {
+    const out = [], had = new Set();
+    for (const pane of document.querySelectorAll('.pane')) {
+      const tab = pane.id.slice(2), t = A.titleOf(tab); if (!t || tab === 'more') continue;
+      for (const card of pane.querySelectorAll('.card')) {
+        if (card.hidden || card.closest('[hidden]:not(.pane)')) continue; const h = card.querySelector(':scope>h3 .ft,:scope>.hd>h3 .ft,:scope>h3,:scope>.hd>h3'), name = h ? h.textContent.trim() : ''; const put = (label, el, w) => { label = label.replace(/\s+/g, ' ').trim(); const k = label.toLowerCase() + '|' + tab; if (label.length < 2 || label.length > 44 || had.has(k)) return; had.add(k); out.push({ id: 'c:' + k, label, sub: name && name !== label && name !== t ? `${t}, ${name}` : t === label ? 'Section' : t, icon: 'look', w, run: () => show(tab, card, el) }); };
+        if (name) put(name, card, 1); for (const l of card.querySelectorAll('label,button.btn')) { if (l.hidden || l.closest('[hidden]:not(.pane)') || l.closest('.tile,.sty,[data-easy]')) continue; const s = l.querySelector('.bt'); put(s ? s.textContent : l.textContent, l, 0); }
+      }
+    } return out;
+  }
+  function show(tab, card, el) { // open the page, unfold the section, point at the control
+    A.show(tab); UI.reveal(card); const go = () => { if (!el.offsetParent) el = card; if (!el.offsetParent) return UI.toast('Open a design first, then this shows up'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); const q = el === card ? card : el.closest('.row,.file') || el; q.classList.remove('found'); void q.offsetWidth; q.classList.add('found'); setTimeout(() => q.classList.remove('found'), 1900); const f = el.matches('button') ? el : el.htmlFor ? $(el.htmlFor) : null; if (f && !A.phone()) f.focus({ preventScroll: true }); }; setTimeout(go, A.phone() ? 320 : 60);
+  }
+  const score = (q, words) => { let s = 0; for (const w of words) { const L = q.l, H = q.h, i = L === w ? 9 : L.startsWith(w) ? 7 : (' ' + L).includes(' ' + w) ? 5 : (' ' + H).includes(' ' + w) ? 3 : w.length > 2 && (L.includes(w) || H.includes(w)) ? 1.5 : 0; if (i) { s += i; continue; } const S = SAME[w] || (w.length > 3 && SAME[w.replace(/s$/, '')]); const hit = S && S.split(' ').some(x => x.length > 2 && (' ' + L + ' ' + H).includes(' ' + x)); if (!hit) return 0; s += 2; } return s + (q.w || 0) + 6 / (4 + q.l.length); };
+  let all = []; const gather = () => { all = [...A.items(), ...controls()].filter((q, i, L) => L.findIndex(z => z.id === q.id) === i); for (const q of all) { q.l = flat(q.label); q.h = flat(`${q.sub || ''} ${q.more || ''}`); } };
+  const row = (q, i) => { const li = document.createElement('li'); li.id = 'fd' + i; li.setAttribute('role', 'option'); li.innerHTML = `<span class="fi">${UI.ic(q.icon || 'look', 18)}</span><span class="fx"><b></b><small></small></span>`; li.querySelector('b').textContent = q.label; li.querySelector('small').textContent = q.sub || ''; if (q.key) { const k = document.createElement('kbd'); k.textContent = q.key; li.append(k); } li.addEventListener('pointermove', () => { if (at !== i) mark(i); }); li.addEventListener('click', () => run(i)); return li; };
+  function mark(i) { at = i; const L = [...$('fdList').querySelectorAll('[role=option]')]; L.forEach((l, j) => l.setAttribute('aria-selected', String(j === i))); $('fdIn').setAttribute('aria-activedescendant', L[i] ? L[i].id : ''); }
+  function paint() {
+    const said = $('fdIn').value.trim(), words = flat(said).split(' ').filter(Boolean), list = $('fdList'); let G = [];
+    if (!words.length) { const M = mem().map(id => all.find(q => q.id === id)).filter(Boolean).slice(0, 4), T = A.tips().map(id => all.find(q => q.id === id)).filter(q => q && !M.includes(q)); G = [['Used last', M], ['Try one of these', T.slice(0, 8)]]; }
+    else { const R = all.map(q => [score(q, words), q]).filter(q => q[0]).sort((a, b) => b[0] - a[0]).slice(0, 24).map(q => q[1]); G = [['', R]]; }
+    rows = []; list.replaceChildren(); for (const [h, L] of G) { if (!L.length) continue; if (h) { const e = document.createElement('li'); e.className = 'fh'; e.setAttribute('role', 'presentation'); e.textContent = h; list.append(e); } for (const q of L) { list.append(row(q, rows.length)); rows.push(q); } }
+    if (!rows.length) { const e = document.createElement('li'); e.className = 'fnone'; e.setAttribute('role', 'presentation'); e.textContent = `Nothing called “${said.slice(0, 40)}”. Try another word, like glow, size or logo.`; list.append(e); } $('fdSay').textContent = words.length ? `${rows.length} found` : ''; list.scrollTop = 0; mark(0);
+  }
+  function run(i) { const q = rows[i]; if (!q) return; hide(true); keep(q.id); try { q.run(); } catch (e) { console.warn(e); } }
+  function hide(quiet) { if (!open) return; open = false; box.classList.remove('open'); const b = box; setTimeout(() => { if (!open) b.hidden = true; }, 170); if (!quiet && back && back.focus) back.focus({ preventScroll: true }); }
+  function start() {
+    if (open) return hide(); if (!A || !A.free()) return; UI.close(); back = document.activeElement;
+    if (!box) {
+      box = document.createElement('div'); box.id = 'finder'; box.innerHTML = `<div class="fdbox glass" role="dialog" aria-modal="true" aria-label="Search the app"><div class="fdtop">${UI.svg('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/>', 20)}<input id="fdIn" type="text" role="combobox" aria-expanded="true" aria-controls="fdList" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search tools, styles, effects" aria-label="Search the app"><button type="button" id="fdX">Close</button></div><ul id="fdList" role="listbox" aria-label="Results"></ul><p id="fdSay" class="vh" role="status"></p></div>`; document.body.append(box);
+      box.addEventListener('pointerdown', e => { if (e.target === box) { e.preventDefault(); hide(); } }); $('fdX').addEventListener('click', () => hide()); $('fdIn').addEventListener('input', paint);
+      box.addEventListener('keydown', e => { e.stopPropagation(); const n = rows.length, k = e.key; if (k === 'Escape') { e.preventDefault(); hide(); } else if (k === 'Enter' && e.target.id === 'fdIn') { e.preventDefault(); run(at); } else if ((k === 'ArrowDown' || k === 'ArrowUp') && n) { e.preventDefault(); mark((at + (k === 'ArrowDown' ? 1 : n - 1)) % n); const l = $('fd' + at); if (l) l.scrollIntoView({ block: 'nearest' }); } else if (k === 'Tab') { e.preventDefault(); (document.activeElement.id === 'fdIn' ? $('fdX') : $('fdIn')).focus(); } else if ((e.ctrlKey || e.metaKey) && k.toLowerCase() === 'k') { e.preventDefault(); hide(); } });
+    }
+    open = true; box.hidden = false; gather(); $('fdIn').value = ''; paint(); void box.offsetWidth; box.classList.add('open'); $('fdIn').focus({ preventScroll: true });
+  }
+  return { setup(a) { A = a; }, start, hide, get open() { return open; } };
+})();

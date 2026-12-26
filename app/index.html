@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InXpire Animator</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024' width='1024' height='1024'%3E%3Cdefs%3E%3CradialGradient id='g' cx='30%' cy='18%' r='90%'%3E%3Cstop offset='0' stop-color='#2a3112'/%3E%3Cstop offset='.55' stop-color='#121417'/%3E%3Cstop offset='1' stop-color='#0b0c0e'/%3E%3C/radialGradient%3E%3ClinearGradient id='e' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='#fff' stop-opacity='.18'/%3E%3Cstop offset='.08' stop-color='#fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1024' height='1024' rx='241.73' fill='url(#g)'/%3E%3Cg transform='translate(256.00 256.00) scale(1.0000)'%3E%3Cpath d='M60.43 60.43 C302.17 60.43 209.83 451.57 451.57 451.57' fill='none' stroke='#F3F4F2' stroke-width='74.70' stroke-linecap='round'/%3E%3Cpath d='M60.43 451.57 C302.17 451.57 209.83 60.43 451.57 60.43' fill='none' stroke='#15171A' stroke-width='120.87' stroke-linecap='round'/%3E%3Cpath d='M60.43 451.57 C302.17 451.57 209.83 60.43 451.57 60.43' fill='none' stroke='#C8F135' stroke-width='74.70' stroke-linecap='round'/%3E%3Cg stroke='#C8F135' stroke-width='10.90' stroke-opacity='.75' stroke-linecap='round'%3E%3Cline x1='60.43' y1='451.57' x2='302.17' y2='451.57'/%3E%3Cline x1='451.57' y1='60.43' x2='209.83' y2='60.43'/%3E%3C/g%3E%3Ccircle cx='302.17' cy='451.57' r='28.53' fill='#C8F135' stroke='#15171A' stroke-width='10.90'/%3E%3Ccircle cx='209.83' cy='60.43' r='28.53' fill='#C8F135' stroke='#15171A' stroke-width='10.90'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="claude:search" content="InXpire Animator is a dark, pro-style motion editor for designers. It turns social media flyers into 3D presentation videos with over 100 styles (spiral ribbon, bracelet, paper ring, tunnels, walls, cuts), animates logos and text from a library of hundreds of presets, and animates PSD, PDF, PixelLab and SVG layers with styles for party, church, branding, gadgets, fashion, food, property, sport and more. Keyframes, easing graph, artboard batches, then export MP4, GIF or transparent PNG frames.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter+Tight:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&family=Anton&family=Bebas+Neue&family=Oswald:wght@600;700&family=Archivo+Black&family=Outfit:wght@700;800;900&family=Urbanist:wght@700;800;900&family=Montserrat:wght@500;600;700;800;900&family=Poppins:wght@600;700;800&family=Sora:wght@600;700;800&family=Figtree:wght@700;800;900&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:wght@700;800&family=Playfair+Display:wght@700;900&family=Permanent+Marker&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="athome">
+<div id="splash" aria-hidden="true"><div id="splashLogo"></div></div>
+<div id="home" role="main" aria-label="Your projects">
+  <div class="hin">
+    <button class="btn hback" id="hBack" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span></span></button>
+    <div class="htop"><div id="homeLogo"></div><span class="hgap"></span><button class="ib hset" id="hPrefs" type="button" title="Settings" aria-label="Settings" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.2 14.6a1.6 1.6 0 00.3 1.8l.1.1a1.95 1.95 0 01-2.8 2.8l-.1-.1a1.6 1.6 0 00-2.7 1.1v.3a1.95 1.95 0 01-3.9 0v-.2a1.6 1.6 0 00-2.8-1.1l-.1.1a1.95 1.95 0 01-2.8-2.8l.1-.1a1.6 1.6 0 00-1.1-2.7h-.3a1.95 1.95 0 010-3.9h.2a1.6 1.6 0 001.1-2.8l-.1-.1a1.95 1.95 0 012.8-2.8l.1.1a1.6 1.6 0 001.8.3h.1a1.6 1.6 0 001-1.5v-.2a1.95 1.95 0 013.9 0v.1a1.6 1.6 0 002.7 1.1l.1-.1a1.95 1.95 0 012.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8v.1a1.6 1.6 0 001.5 1h.2a1.95 1.95 0 010 3.900h-.1a1.6 1.6 0 00-1.600 1z"/></svg></button><label class="btn hfile">Open a project file<input type="file" id="hFile" accept=".inxpire" aria-label="Open a project file"></label></div>
+    <div class="hstart">
+      <div id="homeCont" hidden></div>
+      <div class="hnew">
+        <h2>Start something new</h2>
+        <button type="button" class="hcardn" id="hNewShow"><span class="hart hart1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><b>Show off my flyers</b><small>Turn a set of flyers into a 3D video</small></span></button>
+        <button type="button" class="hcardn" id="hNewPsd"><span class="hart hart2" aria-hidden="true"><i></i><i></i><i></i></span><span><b>Animate one design</b><small>PSD, PDF, PixelLab, Illustrator or Figma</small></span></button>
+      </div>
+    </div>
+    <p class="note" id="homeOff" hidden>This browser is not keeping data, so projects cannot be listed here. Save a project file before you close the page.</p>
+    <section id="homeAll" hidden><h2>Your projects <span id="homeN"></span></h2><div id="homeGrid"></div></section>
+  </div>
+</div>
+<header class="bar">
+  <div class="logo">
+    <svg class="lm" width="40" height="40" viewBox="0 0 1024 1024" aria-hidden="true"><defs><radialGradient id="lgG" cx="30%" cy="18%" r="90%"><stop offset="0" stop-color="#2a3112"/><stop offset=".55" stop-color="#121417"/><stop offset="1" stop-color="#0b0c0e"/></radialGradient><linearGradient id="lgE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".08" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="1024" height="1024" rx="241.73" fill="url(#lgG)"/><rect width="1024" height="1024" rx="241.73" fill="url(#lgE)"/><g transform="translate(256.00 256.00) scale(1.0000)"><path d="M60.43 60.43 C302.17 60.43 209.83 451.57 451.57 451.57" fill="none" stroke="#F3F4F2" stroke-width="74.70" stroke-linecap="round"/><path d="M60.43 451.57 C302.17 451.57 209.83 60.43 451.57 60.43" fill="none" stroke="#15171A" stroke-width="120.87" stroke-linecap="round"/><path d="M60.43 451.57 C302.17 451.57 209.83 60.43 451.57 60.43" fill="none" stroke="#C8F135" stroke-width="74.70" stroke-linecap="round"/><g stroke="#C8F135" stroke-width="10.90" stroke-opacity=".75" stroke-linecap="round"><line x1="60.43" y1="451.57" x2="302.17" y2="451.57"/><line x1="451.57" y1="60.43" x2="209.83" y2="60.43"/></g><circle cx="302.17" cy="451.57" r="28.53" fill="#C8F135" stroke="#15171A" stroke-width="10.90"/><circle cx="209.83" cy="60.43" r="28.53" fill="#C8F135" stroke="#15171A" stroke-width="10.90"/></g></svg>
+    <span>In<b>X</b>pire <em>Animator</em></span>
+  </div>
+  <div class="proj"><button class="ib" id="bHome" type="button" title="All projects" aria-label="All projects"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg></button><input type="text" id="pjName" aria-label="Project name" placeholder="Untitled" maxlength="60" autocomplete="off" spellcheck="false">
+    <button class="ib" id="bUndo" type="button" title="Undo (Ctrl+Z)" aria-label="Undo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></button>
+    <button class="ib" id="bRedo" type="button" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg></button>
+  </div>
+  <div class="acts">
+    <span class="autowrap"><button class="autob" id="bAuto" type="button" data-s="ok" title="Auto-save" aria-haspopup="true" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ck" d="M5 12.5l4.5 4.5L19 7.5"/><path class="sp" d="M12 3a9 9 0 109 9"/><path class="wn" d="M12 6v8M12 18v.5"/></svg><span id="autoTxt" role="status">Saved</span></button>
+      <div class="resetmenu" id="autoMenu" hidden>
+        <b>Auto-save</b>
+        <small id="autoNote"></small>
+        <button type="button" id="bProjSave">Save project file</button>
+        <button type="button" id="bToApp" hidden>Open in the InXpire app</button>
+        <label class="filebtn">Open project file<input type="file" id="projFile" accept=".inxpire"></label>
+        <small>A project file keeps everything in one file, so you can move it to another computer.</small>
+      </div></span>
+    <span class="resetwrap"><button class="ib" id="bResetAll" type="button" title="Reset" aria-label="Reset" aria-haspopup="true" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M5.6 15a7.5 7.5 0 101.7-8.1L4 10"/></svg></button>
+      <div class="resetmenu" id="resetMenu" hidden role="menu">
+        <b>Reset</b>
+        <button type="button" role="menuitem" data-reset="keep" data-only="show">Reset the Showcase, keep my flyers</button>
+        <button type="button" role="menuitem" data-reset="all">Start this page over</button>
+        <small>Ctrl+Z brings everything back.</small>
+      </div></span>
+    <button class="findb" id="bFind" type="button" title="Search for any tool (Ctrl+K)" aria-label="Search for any tool" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+    <button class="ib" id="bTheme" type="button" title="Light or dark app" aria-label="Switch app to light mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button>
+    <button class="ib" id="bPrefs" type="button" title="Settings" aria-label="Settings" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.2 14.6a1.6 1.6 0 00.3 1.8l.1.1a1.95 1.95 0 01-2.8 2.8l-.1-.1a1.6 1.6 0 00-2.7 1.1v.3a1.95 1.95 0 01-3.9 0v-.2a1.6 1.6 0 00-2.8-1.1l-.1.1a1.95 1.95 0 01-2.8-2.8l.1-.1a1.6 1.6 0 00-1.1-2.7h-.3a1.95 1.95 0 010-3.9h.2a1.6 1.6 0 001.1-2.8l-.1-.1a1.95 1.95 0 012.8-2.8l.1.1a1.6 1.6 0 001.8.3h.1a1.6 1.6 0 001-1.5v-.2a1.95 1.95 0 013.9 0v.1a1.6 1.6 0 002.7 1.1l.1-.1a1.95 1.95 0 012.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8v.1a1.6 1.6 0 001.5 1h.2a1.95 1.95 0 010 3.900h-.1a1.6 1.6 0 00-1.600 1z"/></svg></button>
+    <button class="cta" id="bGoExport" data-pro type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Export</button>
+    <button class="ezb" id="bEasy" type="button" role="switch" aria-checked="false" aria-label="Easy view" title="Easy view: only the steps you need"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L14.500 9.500M12.500 7.500l4 4"/><path d="M18 3v4M16 5h4M20 13v3M18.500 14.500h3M7 4v3M5.500 5.500h3"/></svg><span>Easy view</span><i aria-hidden="true"></i></button>
+  </div>
+</header>
+
+<div class="app">
+  <nav class="rail" id="rail" role="tablist" aria-label="Tools" aria-orientation="vertical">
+    <div class="wings" role="presentation"><button role="tab" data-tab="flyers" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="6" y="3" width="12" height="15" rx="2"/><path d="M3 8v11a2 2 0 002 2h11"/></svg>Showcase</button>
+    <button role="tab" data-tab="smart" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="M12 11l1.2 2.8L16 15l-2.8 1.2L12 19l-1.2-2.8L8 15l2.8-1.2z"/></svg>Design</button></div>
+    <button role="tab" data-tab="bgx" data-ez="Background" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6" stroke-linecap="round"/><circle cx="16" cy="8.5" r="1.6" fill="currentColor"/></svg>Backdrop</button>
+    <button role="tab" data-tab="text" data-ez="Words" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Text</button>
+    <button role="tab" class="no-phone" data-tab="sound" data-pro aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 010 6M18 6.500a8 8 0 010 11"/></svg>Sound</button>
+    <span class="gap" data-pro aria-hidden="true"></span>
+    <button role="tab" class="no-phone" data-tab="layers" data-pro aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="7.500" height="7.500" rx="2"/><circle cx="16.800" cy="16.800" r="3.800"/><path d="M17 3.500v7.500M13.300 7.200h7.500M7.200 13.500l3.700 7H3.500z"/></svg>Elements</button>
+    <button role="tab" class="no-phone" data-tab="anim" data-pro aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l5 5-5 5-5-5z"/><path d="M3 20c4-6 14-6 18 0" stroke-linecap="round"/></svg>Properties</button>
+    <button role="tab" class="no-phone" data-tab="brand" data-ez="Logo" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8.5 13l-2 8 5.5-3 5.5 3-2-8"/></svg>Brand</button>
+    <button role="tab" class="no-phone" data-only="show" data-tab="scene" data-pro aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Look</button>
+    <button role="tab" class="no-phone" data-tab="ai" data-pro aria-selected="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 2l2.2 6.3L19.5 10l-6.3 2.2L11 18.5l-2.2-6.3L2.5 10l6.3-1.7z"/><path d="M19 14l1 2.6 2.6 1-2.6 1L19 21.2l-1-2.6-2.6-1 2.6-1z"/></svg>AI</button>
+    <button role="tab" data-tab="more" data-pro class="only-phone" aria-selected="false"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>More</button>
+    <button role="tab" class="no-phone last" data-tab="export" data-ez="Download" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Export</button>
+  </nav>
+
+
+  <aside class="panel" id="panel" aria-label="Inspector">
+    <div class="grab"></div>
+    <div class="ph"><button class="bk" id="phBack" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Back</span></button><h2 id="ptitle">Flyer Showcase</h2><span class="phfor" id="phFor" title="These settings are for this page only" hidden>Showcase</span><button class="ib foldall" type="button" data-foldall aria-label="Close all sections" title="Close all sections"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></svg></button><button class="ib" id="sheetClose" type="button" aria-label="Close panel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="pbody">
+
+    <div class="pane" id="p-flyers">
+      <div class="card">
+        <div class="ezh" data-easy role="heading" aria-level="3"><i aria-hidden="true"></i><span>Add your flyers</span></div>
+        <div class="ezgo" data-easy><button class="btn pri" id="ezAdd" data-ic="plus" type="button">Add my flyers</button><button class="btn" id="ezDemo" type="button">Use demo flyers</button></div>
+        <div class="hd" data-pro><h3 id="flHead">Your flyers</h3><button class="lk" id="bDemo" type="button">Load demo set</button><button class="lk" id="bClear" type="button">Remove all</button></div>
+        <div class="fgrid"><ol id="flist"></ol><label class="fadd" id="dropzone"><input type="file" id="fFiles" accept="image/png,image/jpeg,image/webp,.psd,.psb,.pdf,.ai,.plp,.svg" multiple><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><b>Add</b></label></div>
+        <div class="fops" id="fops" hidden><span id="fname"></span><button class="ib" type="button" data-a="up" aria-label="Move earlier" title="Move earlier"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="ib" type="button" data-a="down" aria-label="Move later" title="Move later"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="ib del" type="button" data-a="del" aria-label="Remove this flyer" title="Remove"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 4h4M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button></div>
+        <p class="note" id="fnote" role="status"></p>
+      </div>
+      <div class="card">
+        <div class="ezh" data-easy role="heading" aria-level="3"><i aria-hidden="true"></i><span>Pick a style</span></div>
+        <h3 data-pro>Presentation style</h3>
+        <div id="styles"></div>
+      </div>
+      <div class="card packset" id="packSet" hidden></div>
+      <div class="card">
+        <div class="ezh" data-easy role="heading" aria-level="3"><i aria-hidden="true"></i><span>Speed and sound</span></div>
+        <h3 data-pro>Motion</h3>
+        <div class="row"><label for="hold" data-ic="pause" data-ez="Time on each">Hold open</label><div class="rng"><input type="range" id="hold" min="0.5" max="4" step="0.05"><span class="val" id="vHold"></span></div></div>
+        <div class="row"><span data-ic="curve" data-ez="Speed">Transition</span><select id="speed" class="chips"><option value="0.8">Snappy</option><option value="1">Smooth</option><option value="1.25">Slow</option></select></div>
+        <div class="row" data-pro><span data-ic="r45">Sheet</span><select id="sheet" class="chips"><option value="4x5">4:5</option><option value="3x4">3:4</option><option value="1x1">1:1</option></select></div>
+        <div class="row check" data-pro><label for="blur" data-ic="wind">Motion blur</label><span class="sw"><input type="checkbox" id="blur"><i></i></span></div>
+        <div class="row check" data-easy><label for="ezSnd1" data-ic="sound">Sound effects</label><span class="sw"><input type="checkbox" id="ezSnd1" data-snd="on"><i></i></span></div>
+        <div class="seg ezpk" data-easy role="group" aria-label="Kind of sound" hidden><button type="button" data-pack="soft" aria-pressed="false">Soft</button><button type="button" data-pack="punchy" aria-pressed="false">Punchy</button><button type="button" data-pack="digital" aria-pressed="false">Digital</button><button type="button" data-pack="paper" aria-pressed="false">Paper</button></div>
+      </div>
+      <div class="card" data-easy>
+        <div class="ezh" data-easy role="heading" aria-level="3"><i aria-hidden="true"></i><span>Add the extras</span></div>
+        <div class="addgrid ezx"><button class="add" type="button" data-ezgo="text"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>Words</span></button><button class="add" type="button" data-ezgo="brand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.500 13l-2 8 5.500-3 5.500 3-2-8"/></svg><span>Logo</span></button><button class="add" type="button" data-ezgo="bgx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6" stroke-linecap="round"/></svg><span>Background</span></button></div>
+      </div>
+      <div class="dock" data-easy id="ezDockF"><button class="btn" id="ezMix" data-ic="mix" type="button">Surprise me</button><button class="btn pri" data-ezmake data-ic="save" type="button">Make my video</button></div>
+    </div>
+
+    <div class="pane" id="p-anim" hidden>
+      <div class="row"><label for="aLayer" data-ic="stack">Layer</label><select id="aLayer"></select></div>
+      <p class="note" id="aState"></p>
+      <div class="card prlink" id="prLink" hidden><button class="btn sm wide" id="prGo" type="button"></button></div>
+      <div id="prSlot"></div>
+      <div class="card c-pre" id="fxCard">
+        <h3 id="fxTitle">Animation presets</h3>
+        <div class="subtabs in" id="fxKind" role="tablist" aria-label="Kind of movement"><button type="button" role="tab" data-kind="in" aria-selected="true">In</button><button type="button" role="tab" data-kind="loop" aria-selected="false">Loop</button><button type="button" role="tab" data-kind="out" aria-selected="false">Out</button></div><div class="find" id="fxFind"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="text" id="fxQ" placeholder="Search presets" aria-label="Search layer animations" autocomplete="off"></div><div class="stfilter wrap" id="fxCat" role="group" aria-label="Kind of movement"></div><div class="how" id="fxHow" hidden><div class="seg" role="group" aria-label="What moves on its own"><button type="button" data-by="whole" aria-pressed="false">Whole</button><button type="button" data-by="part" aria-pressed="false">Pieces</button></div><select id="fxOrd" aria-label="Order"><option value="fwd">First to last</option><option value="back">Last to first</option><option value="mid">From the middle</option><option value="edge">From the edges</option><option value="rand">Random</option><option value="all">All together</option></select></div><div class="tiles three" id="fxGrid"></div><button class="btn wide" id="fxMore" type="button" hidden></button><button class="btn wide" id="fxTxt" data-ic="text" type="button" hidden>All text animations</button>
+        <div class="row"><label for="pDur" data-ic="clock">Length</label><div class="rng"><input type="range" id="pDur" min="0.2" max="2.5" step="0.05" value="0.7"><span class="val" id="vPDur">0.70 s</span></div></div>
+        <div class="row"><label for="fxAmt" data-ic="bolt">Strength</label><div class="rng"><input type="range" id="fxAmt" min="0.2" max="2.5" step="0.05" value="1"><span class="val">100%</span></div></div>
+        <div class="row" id="fxGapRow" hidden><label for="fxGap" data-ic="gap">Gap between pieces</label><div class="rng"><input type="range" id="fxGap" min="0" max="0.25" step="0.01" value="0.05"><span class="val">0.05 s</span></div></div>
+        <div class="row sg"><span data-ic="target">Apply to</span><div class="seg" id="fxTo" role="group" aria-label="Apply to"><button type="button" data-to="one" aria-pressed="true">This layer</button><button type="button" data-to="all" aria-pressed="false">Every layer</button></div></div>
+        <div class="row" id="fxStepRow" hidden><label for="fxStep" data-ic="steps">Wait between layers</label><div class="rng"><input type="range" id="fxStep" min="0" max="0.5" step="0.01" value="0.12"><span class="val">0.12 s</span></div></div>
+        <p class="note" id="fxNote">In starts at the playhead, or at the beginning while the video plays. Out ends with the video. Loop runs the whole way through and joins up at the end.</p>
+      </div>
+      <div class="card c-tf">
+        <h3>Transform at the playhead</h3>
+        <div class="xy"><label><b>X</b><input type="number" id="aX" step="1" aria-label="X position"></label><label><b>Y</b><input type="number" id="aY" step="1" aria-label="Y position"></label></div>
+        <div class="row"><label for="aS" data-ic="size">Scale</label><div class="rng"><input type="range" id="aS" min="5" max="300" step="1"><span class="val" id="vAS"></span></div></div>
+        <div class="row"><label for="aR" data-ic="turn">Rotation</label><div class="rng"><input type="range" id="aR" min="-180" max="180" step="1"><span class="val" id="vAR"></span></div></div>
+        <div class="row"><label for="aO" data-ic="half">Opacity</label><div class="rng"><input type="range" id="aO" min="0" max="100" step="1"><span class="val" id="vAO"></span></div></div>
+        <p class="note">Or drag it on the canvas: corners resize, the round knob turns.</p><div class="keys" hidden><button class="btn" id="kPrev" type="button" aria-label="Previous keyframe">◀</button><button class="btn pri" id="kAdd" type="button">◆ Add keyframe</button><button class="btn" id="kNext" type="button" aria-label="Next keyframe">▶</button></div>
+        <div class="duo"><button class="btn sm" id="kDel" type="button">Delete keyframe</button><button class="btn sm" id="kClear" type="button">Remove animation</button></div>
+      </div>
+      <div class="card fold c-ez">
+        <h3>Easing graph</h3>
+        <canvas id="graph" aria-label="Easing graph for the selected keyframe"></canvas>
+        <div class="presets" id="eases"></div>
+        <p class="note" id="gNote"></p>
+      </div>
+    </div>
+
+    <div class="pane" id="p-text" hidden>
+      <div class="subtabs" id="txTabs" role="tablist" aria-label="Text"><button type="button" role="tab" data-tx="add" aria-selected="true">Add</button><button type="button" role="tab" data-tx="style" aria-selected="false" data-ez="Change">Style</button><button type="button" role="tab" data-tx="move" aria-selected="false">Animate</button></div>
+      <div id="txAdd">
+        <div class="card basics" id="txBasic"></div>
+        <div class="card">
+          <h3>Ready-made designs</h3>
+          <div class="stfilter wrap" id="txCat" role="group" aria-label="Show designs"></div>
+          <div class="tiles two" id="txTpl"></div>
+          <p class="note">Tap a design to add it at the playhead, or drag it onto the canvas. Then change the words in Style.</p>
+        </div>
+      </div>
+      <div class="card" id="txWhich" hidden><div class="row"><label for="txPick" data-ic="text">Editing</label><select id="txPick"></select></div></div>
+      <div id="txStyle" hidden>
+        <div id="txHead">
+          <div class="card"><div class="row check"><label for="headOn" data-ic="eye">Show headline</label><span class="sw"><input type="checkbox" id="headOn"><i></i></span></div><button class="btn sm" id="bHeadConv" data-pro data-ic="text" type="button">Turn into animated text</button><p class="note" data-pro>The headline keeps to one simple reveal. Turn it into animated text to use every style and movement.</p></div>
+          <div class="card">
+        <h3>Lines and their colours</h3>
+        <div class="lines" id="lines"></div>
+        <button class="btn sm" id="bAddLine" data-ic="plus" type="button">Add line</button>
+      </div>
+      <div class="card">
+        <h3>Type</h3>
+        <div class="row"><label for="font" data-ic="type">Font</label><select id="font"></select></div>
+        <div class="row" data-pro><span data-ic="up2">Own font</span><div class="file"><button class="btn sm" type="button" data-ic="up2" title="TTF, OTF or WOFF2">Upload a font</button><input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" aria-label="Upload font"></div></div>
+        <div class="row" data-pro><span data-ic="bold">Weight</span><select id="weight" class="chips"><option>600</option><option>700</option><option>800</option><option>900</option></select></div>
+        <div class="row"><label for="size" data-ic="size">Size</label><div class="rng"><input type="range" id="size" min="40" max="170" step="1"><span class="val" id="vSize"></span></div></div>
+        <div class="row" data-pro><label for="lh" data-ic="lh">Line spacing</label><div class="rng"><input type="range" id="lh" min="0.8" max="1.5" step="0.01"><span class="val" id="vLh"></span></div></div>
+        <div class="row" data-pro><label for="track" data-ic="track">Tracking</label><div class="rng"><input type="range" id="track" min="-0.1" max="0.1" step="0.005"><span class="val" id="vTrack"></span></div></div>
+        <div class="row"><span data-ic="al">Align</span><select id="align" class="chips"><option value="left">Left</option><option value="center">Centre</option><option value="right">Right</option></select></div>
+        <div class="row check" data-pro><label for="intro" data-ic="soft">Blur-in reveal at the start</label><span class="sw"><input type="checkbox" id="intro"><i></i></span></div>
+      </div>
+        </div>
+        <div class="card" id="txLooks"><h3>Look</h3><div class="tiles four" id="txLook"></div></div>
+        <div id="txSlot"></div>
+      </div>
+      <div id="txMove" hidden>
+        <div class="card" id="txLib"><h3>Text animations</h3>
+          <div class="subtabs in" id="txKind" role="tablist" aria-label="Kind of movement"><button type="button" role="tab" data-kind="in" aria-selected="true">In</button><button type="button" role="tab" data-kind="loop" aria-selected="false">Loop</button><button type="button" role="tab" data-kind="out" aria-selected="false">Out</button></div>
+          <div class="find" id="taFind"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="text" id="taQ" placeholder="Search animations" aria-label="Search text animations" autocomplete="off"></div><div class="stfilter wrap" id="taCat" role="group" aria-label="Kind of movement"></div><div class="how" id="taHow" hidden><div class="seg" role="group" aria-label="What moves on its own"><button type="button" data-by="c" aria-pressed="false">Letters</button><button type="button" data-by="w" aria-pressed="false">Words</button><button type="button" data-by="l" aria-pressed="false">Lines</button></div><select id="taOrd" aria-label="Order"><option value="fwd">First to last</option><option value="back">Last to first</option><option value="mid">From the middle</option><option value="edge">From the edges</option><option value="rand">Random</option><option value="all">All together</option></select></div><div class="tiles three" id="txAnims"></div><button class="btn wide" id="taMore" type="button" hidden></button>
+        </div>
+        <div class="card" id="txTimeCard" data-pro><h3>Timing</h3><div id="txTime"></div></div>
+      </div>
+      <div class="card" id="txNone" hidden><p class="note">There is no text to change yet.</p><button class="btn pri" id="txGoAdd" data-ic="plus" type="button">Add text</button></div>
+    </div>
+
+    <div class="pane" id="p-sound" hidden>
+      <div class="card">
+        <h3>Sound effects</h3>
+        <div class="row check"><label for="snd-on" data-ic="sound">Sound effects</label><span class="sw"><input type="checkbox" id="snd-on" data-snd="on"><i></i></span></div>
+        <p class="note">No music. Just a short sound for each thing that moves, in the preview and in your MP4.</p>
+        <div class="row" ><label for="sndVol" data-ic="bolt">Volume</label><div class="rng"><input type="range" id="sndVol" min="0.1" max="1" step="0.05"><span class="val" id="vSndVol"></span></div></div>
+      </div>
+      <div id="sndMore" hidden>
+        <div class="card"><h3>Sound pack</h3><div class="packs" id="sndPacks" role="group" aria-label="Sound pack"></div></div>
+        <div class="card" id="sndLayer" hidden><h3>Sound for this layer</h3><p class="note" id="sndAuto"></p><div class="kinds" id="sndKinds" role="group" aria-label="Sound for this layer"></div></div>
+        <div class="card"><h3>What makes a sound</h3>
+          <div class="row check" data-wing-row="show"><label for="snd-flyers" data-ic="stack">Flyers turning</label><span class="sw"><input type="checkbox" id="snd-flyers" data-snd="flyers"><i></i></span></div>
+          <div class="row check"><label for="snd-enter" data-ic="steps">Layers coming in</label><span class="sw"><input type="checkbox" id="snd-enter" data-snd="enter"><i></i></span></div>
+          <div class="row check"><label for="snd-type" data-ic="text">Words being typed</label><span class="sw"><input type="checkbox" id="snd-type" data-snd="type"><i></i></span></div>
+          <div class="row check"><label for="snd-leave" data-ic="leave">Going out at the end</label><span class="sw"><input type="checkbox" id="snd-leave" data-snd="leave"><i></i></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pane" id="p-brand" hidden>
+      <div class="card">
+        <h3>Logo</h3>
+        <div class="row check"><label for="logoOn" data-ic="eye">Show logo</label><span class="sw"><input type="checkbox" id="logoOn"><i></i></span></div>
+        <div class="file"><button class="btn sm" type="button" data-ic="up2">Upload logo</button><input type="file" id="logoFile" accept="image/*" aria-label="Upload logo"></div>
+        <p class="note">Transparent PNG is best. A logo on a plain background is cut out automatically.</p>
+        <div class="row"><label for="logoH" data-ic="size">Size</label><div class="rng"><input type="range" id="logoH" min="40" max="300" step="1"><span class="val" id="vLogoH"></span></div></div>
+        <button class="btn wide" id="bLogoAnim" data-pro data-ic="play" type="button">Animate the logo</button>
+      </div>
+      <div class="card">
+        <h3 data-ez="Your name and photo">Handle pill</h3>
+        <div class="row check"><label for="handleOn" data-ic="eye" data-ez="Show it">Show handle pill</label><span class="sw"><input type="checkbox" id="handleOn"><i></i></span></div>
+        <div class="row"><label for="handleName" data-ic="name">Name</label><input type="text" id="handleName" maxlength="40"></div>
+        <div class="file"><button class="btn sm" type="button" data-ic="up2">Upload photo</button><input type="file" id="avatarFile" accept="image/*" aria-label="Upload photo"></div>
+        <div class="row"><label for="handleS" data-ic="size">Size</label><div class="rng"><input type="range" id="handleS" min="0.6" max="1.8" step="0.01"><span class="val" id="vHandleS"></span></div></div>
+      </div>
+      <div class="card" data-pro>
+        <h3>Engagement pill</h3>
+        <div class="row check"><label for="pillOn" data-ic="eye">Show the pill</label><span class="sw"><input type="checkbox" id="pillOn"><i></i></span></div>
+        <div class="row"><span data-ic="drop">Colours</span><div class="duo"><input type="color" id="pillC1" aria-label="Pill colour left"><input type="color" id="pillC2" aria-label="Pill colour right"></div></div>
+        <div class="row"><label for="pillSh" data-ic="shade">Shadow</label><div class="rng"><input type="range" id="pillSh" min="0" max="1" step="0.01"><span class="val" id="vPillSh"></span></div></div>
+        <div class="row"><label for="pillS" data-ic="size">Size</label><div class="rng"><input type="range" id="pillS" min="0.6" max="1.8" step="0.01"><span class="val" id="vPillS"></span></div></div>
+      </div>
+    </div>
+
+    <div class="pane" id="p-scene" hidden>
+      <div class="card">
+        <h3>Flyer stage</h3>
+        <div class="row check"><label for="ringOn" data-ic="eye">Show the 3D flyers</label><span class="sw"><input type="checkbox" id="ringOn"><i></i></span></div>
+        <div class="row"><label for="ringS" data-ic="size">Size</label><div class="rng"><input type="range" id="ringS" min="0.5" max="1.5" step="0.01"><span class="val" id="vRingS"></span></div></div>
+        <div class="row"><span data-ic="gem">Preview</span><select id="pq" class="chips"><option value="high">High</option><option value="fast">Fast</option></select></div>
+        <button class="btn sm" id="bReset" data-ic="undo" type="button">Reset positions</button>
+      </div>
+      <div class="card">
+        <h3>Back of the paper</h3>
+        <select id="backMode" hidden aria-hidden="true" tabindex="-1"><option value="brand">With logo</option><option value="plain">Colour</option><option value="white">White</option><option value="image">Picture</option></select>
+        <div class="tiles arts" data-for="backMode" role="group" aria-label="Back of the paper"><button type="button" class="tile" data-v="brand" aria-pressed="false"><canvas width="140" height="140" data-back="brand" aria-hidden="true"></canvas><span>With logo</span></button><button type="button" class="tile" data-v="plain" aria-pressed="false"><canvas width="140" height="140" data-back="plain" aria-hidden="true"></canvas><span>Colour</span></button><button type="button" class="tile" data-v="white" aria-pressed="false"><canvas width="140" height="140" data-back="white" aria-hidden="true"></canvas><span>White</span></button><button type="button" class="tile" data-v="image" aria-pressed="false"><canvas width="140" height="140" data-back="image" aria-hidden="true"></canvas><span>Picture</span></button></div>
+        <div class="row" id="rowBackColor"><label for="backColor" data-ic="drop">Colour</label><div class="duo"><input type="color" id="backColor"><button class="btn sm" id="backMatch" type="button" data-ic="drop">Match flyers</button></div></div>
+        <div id="rowBackImg" hidden><div class="file"><button class="btn sm" type="button" data-ic="up2">Choose back image</button><input type="file" id="backFile" accept="image/*" aria-label="Back image"></div></div>
+        <p class="note" id="backNote"></p>
+      </div>
+      <div class="card fold">
+        <h3>Finish</h3>
+        <div class="row"><label for="gloss" data-ic="spark">Front gloss</label><div class="rng"><input type="range" id="gloss" min="0" max="1" step="0.01"><span class="val" id="vGloss"></span></div></div>
+        <div class="row"><label for="corner" data-ic="corner">Corners</label><div class="rng"><input type="range" id="corner" min="0" max="90" step="1"><span class="val" id="vCorner"></span></div></div>
+        <div class="row check"><label for="creases" data-ic="crease">Fold creases</label><span class="sw"><input type="checkbox" id="creases"><i></i></span></div>
+      </div>
+      <div class="card fold">
+        <h3>Backdrop lines</h3>
+        
+        <div class="row check"><label for="arcsOn" data-ic="arcs">Thin arcs</label><span class="sw"><input type="checkbox" id="arcsOn"><i></i></span></div>
+        <div class="row"><label for="arcColor" data-ic="drop">Arc colour</label><input type="color" id="arcColor"></div>
+      </div>
+          </div>
+
+    <div class="pane" id="p-smart" hidden>
+      <div class="card">
+        <div class="ezh" data-easy role="heading" aria-level="3"><i aria-hidden="true"></i><span>Open your design</span></div>
+        <h3 data-pro>Open a design</h3>
+        <div class="smdrop"><b>Drop your design here</b><span>PSD, PDF, PixelLab, Illustrator or Figma. One design, or a file with many artboards or pages</span><div class="file"><button class="btn pri" type="button" data-ic="up2" style="width:100%">Open a design</button><input type="file" id="smPsd" accept=".psd,.psb,.pdf,.ai,.plp,.svg,.inxfig" aria-label="Open a design to animate"></div></div>
+        <p class="note" id="smMsg" role="status"></p><button class="btn sm" type="button" id="smAgain" hidden>Try again</button>
+        <p class="note" data-easy id="ezPics">Pick a Photoshop file (.psd) that still has its layers. <button class="lk" type="button" data-ezgo="flyers">I only have pictures</button></p>
+        <p class="note" data-pro>The app works out what each layer is and animates the whole design on a beat. Your file stays on this device.</p>
+        <details class="figh"><summary>Coming from Figma?</summary><ol data-app><li>In Figma, group what belongs together and select your frame.</li><li>Run the <b>Animate with InXpire</b> plugin and press <b>Send to InXpire</b>.</li><li>The design opens here by itself, with every name and word.</li></ol><ol data-site><li>In Figma, select your frame and run the <b>Animate with InXpire</b> plugin.</li><li>Press <b>Send to InXpire</b>, then <b>Open it on the website</b>.</li><li>The design opens here by itself, with every layer. No plugin? Export the frame as <b>SVG</b> with “Include id attribute” ticked and open that file.</li></ol></details>
+      </div>
+      <div class="card" id="boardsCard" hidden>
+        <div class="ezh" data-easy role="heading" aria-level="3"><i aria-hidden="true"></i><span>Pick your artboards</span></div>
+        <h3 data-pro>Artboards</h3>
+        <div class="tiles three" id="boards"></div>
+        <div class="duo"><button class="btn sm" id="bdAll" type="button">Select all</button><button class="btn sm" id="bdNone" type="button">Select none</button></div>
+        <button class="btn pri wide" id="bdGo" type="button">Animate and export</button>
+        <p class="note">Tap a picture to open that design. Tick the ones you want, and each one becomes its own MP4 in Export, under Your videos.</p>
+      </div>
+      <div class="card" id="feelCard">
+        <div class="ezh" data-easy role="heading" aria-level="3"><i aria-hidden="true"></i><span>Pick a style</span></div>
+        <h3 data-pro>Animation style</h3>
+        <div class="row" data-pro><label for="smKind" data-ic="tag">Design type</label><select id="smKind"></select></div>
+        <select id="smFeel" hidden aria-hidden="true" tabindex="-1"><option value="auto">Auto</option></select>
+        <div class="stfilter wrap" id="feelF" role="group" aria-label="Show motion styles"></div>
+        <p class="note two" id="smFeelNote"></p>
+        <div id="feels"></div>
+      </div>
+      <div class="card packset" id="packSet2" hidden></div>
+      <div class="card" id="ordCard" hidden>
+        <div class="ezh" data-easy role="heading" aria-level="3"><i aria-hidden="true"></i><span>What comes in first?</span></div>
+        <h3 data-pro>Layer order</h3>
+        <p class="note" id="ordNote"></p>
+        <div class="duo"><button class="btn sm" id="ordTap" type="button" data-ic="hand">Tap in order</button><button class="btn sm" id="ordSplit" type="button" data-ic="split" hidden>Separate all</button><button class="btn sm" id="ordAuto" type="button" data-ic="undo" hidden>Auto</button></div>
+        <ol id="ordList" aria-label="Which layer comes in first"></ol>
+        <div class="chips2" id="ordHeld" hidden></div>
+      </div>
+      <div class="card" id="finCard" hidden>
+        <div class="ezh" data-easy role="heading" aria-level="3"><i aria-hidden="true"></i><span>Finishing touches</span></div>
+        <h3 data-pro>Smart effects</h3>
+        <div class="seg" id="finSeg" role="group" aria-label="Smart effects"><button type="button" data-v="0" aria-pressed="true">Off</button><button type="button" data-v="1" aria-pressed="false">Soft</button><button type="button" data-v="2" aria-pressed="false">Strong</button></div>
+        <p class="note" id="finNote"></p>
+      </div>
+      <div class="card" id="camSet" data-pro hidden>
+        <h3>Camera and lights</h3>
+        <div class="dial"><button type="button" class="dico" data-mute="smCam" aria-pressed="false" title="Camera on or off" aria-label="Camera on or off"><svg viewBox="0 0 40 40" aria-hidden="true"><g class="g2"><rect x="8" y="13" width="17" height="14" rx="4"/><path d="M26.5 18.2l6.3-3.7a.8.8 0 011.2.7v9.6a.8.8 0 01-1.2.7l-6.3-3.7z"/></g><g class="g1"><rect x="8" y="13" width="17" height="14" rx="4"/><path d="M26.5 18.2l6.3-3.7a.8.8 0 011.2.7v9.6a.8.8 0 01-1.2.7l-6.3-3.7z"/></g><g class="g0"><rect x="8" y="13" width="17" height="14" rx="4"/><path d="M26.5 18.2l6.3-3.7a.8.8 0 011.2.7v9.6a.8.8 0 01-1.2.7l-6.3-3.7z"/><circle class="hole" cx="16.5" cy="20" r="3.2"/></g></svg></button><label for="smCam">Camera</label><span class="val" id="vSmCam">100%</span><input type="range" id="smCam" min="0" max="1.6" step="0.05" value="1"></div>
+        <div class="dial"><button type="button" class="dico" data-mute="smLight" aria-pressed="false" title="Lights on or off" aria-label="Lights on or off"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="beam" d="M14 14h12l9 21H5z"/><path d="M15.5 5h9a1.5 1.5 0 011.5 1.2l1.3 6.3a1.2 1.2 0 01-1.2 1.5H13.9a1.2 1.2 0 01-1.2-1.5L14 6.2A1.5 1.5 0 0115.5 5z"/></svg></button><label for="smLight">Lights</label><span class="val" id="vSmLight">100%</span><input type="range" id="smLight" min="0" max="1.6" step="0.05" value="1"></div>
+        <div class="dial"><button type="button" class="dico" data-mute="smDust" aria-pressed="false" title="Particles on or off" aria-label="Particles on or off"><svg viewBox="0 0 40 40" aria-hidden="true"><g style="opacity:clamp(.1,calc(var(--v)*7 - 0),1)"><circle cx="20" cy="21" r="3"/></g><g style="opacity:clamp(.1,calc(var(--v)*7 - 1),1)"><circle cx="11" cy="13" r="2.2"/></g><g style="opacity:clamp(.1,calc(var(--v)*7 - 2),1)"><circle cx="29" cy="28" r="2.4"/></g><g style="opacity:clamp(.1,calc(var(--v)*7 - 3),1)"><circle cx="30" cy="12" r="1.8"/></g><g style="opacity:clamp(.1,calc(var(--v)*7 - 4),1)"><circle cx="10" cy="29" r="1.6"/></g><g style="opacity:clamp(.1,calc(var(--v)*7 - 5),1)"><circle cx="20" cy="8" r="1.4"/></g><g style="opacity:clamp(.1,calc(var(--v)*7 - 6),1)"><circle cx="34" cy="20" r="1.5"/></g></svg></button><label for="smDust">Particles</label><span class="val" id="vSmDust">100%</span><input type="range" id="smDust" min="0" max="1.6" step="0.05" value="1"></div>
+      </div>
+      <div class="card" id="smTime">
+        <div class="ezh" data-easy role="heading" aria-level="3"><i aria-hidden="true"></i><span>Length and sound</span></div>
+        <h3 data-pro>Length and loop</h3>
+        <div class="row"><label for="smLen" data-ic="clock">Length</label><div class="rng"><input type="range" id="smLen" min="3" max="20" step="0.5" value="8"><span class="val" id="vSmLen">8.0 s</span></div></div>
+        <div class="row check" data-easy><label for="ezSnd2" data-ic="sound">Sound effects</label><span class="sw"><input type="checkbox" id="ezSnd2" data-snd="on"><i></i></span></div>
+        <div class="seg ezpk" data-easy role="group" aria-label="Kind of sound" hidden><button type="button" data-pack="soft" aria-pressed="false">Soft</button><button type="button" data-pack="punchy" aria-pressed="false">Punchy</button><button type="button" data-pack="digital" aria-pressed="false">Digital</button><button type="button" data-pack="paper" aria-pressed="false">Paper</button></div>
+        <div class="row check" data-pro><label for="smLoop" data-ic="loop">Keep moving after landing</label><span class="sw"><input type="checkbox" id="smLoop" checked><i></i></span></div>
+        <div class="row check" data-pro><label for="smOut" data-ic="leave">Clear out for a clean loop</label><span class="sw"><input type="checkbox" id="smOut" checked><i></i></span></div>
+      </div>
+      <div class="card" id="smRoles" data-pro>
+        <h3>Layer roles</h3>
+        <div class="row"><span data-ic="spark">Roles</span><select id="smMode" class="chips" aria-label="How layers get their roles"><option value="auto">AI detects</option><option value="manual">I'll pick</option></select></div>
+        <div class="row check" id="smBigRow"><label for="smBig" data-ic="look">Bigger AI</label><span class="sw"><input type="checkbox" id="smBig"><i></i></span></div>
+        <p class="note" id="smBigNote">Sees your layers better and names more objects. 53 MB the first time, then it stays on this computer.</p>
+        <div class="row" id="smBoardRow" hidden><label for="smBoard" data-ic="frame">Artboard</label><select id="smBoard"></select></div>
+        <div class="row check"><label for="mgOn" data-ic="merge">Merge layers</label><span class="sw"><input type="checkbox" id="mgOn"><i></i></span></div>
+        <div id="mgHelp" hidden><p class="note" id="mgNote"></p><div class="stfilter wrap" id="mgTips" role="group" aria-label="Layers that belong together"></div></div>
+        <p class="note hint"><span>Your layers are on the right. Shift-click picks more than one, and dragging moves them in front or behind.</span></p>
+        <div id="smSlot"></div>
+        <button class="btn sm" id="smDetect" data-ic="spark" type="button">Detect with AI again</button>
+        <div class="duo"><button class="btn sm" id="smClear" data-ic="none" type="button">Remove animation</button><button class="btn sm danger" id="smRemove" data-ic="bin" type="button">Remove design</button></div>
+      </div>
+      <div class="dock" id="smDock" data-pro hidden><button class="btn pri" id="smGo" type="button">Animate</button><button class="btn" id="smShuffle" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3.5c5 0 5 10 10 10H20M4 17h3.5c1.6 0 2.7-1 3.6-2.3M13.4 9.3C14.3 8 15.5 7 17.5 7H20M17.5 4L20.5 7l-3 3M17.5 14l3 3-3 3"/></svg>Shuffle motion</button><button class="btn" id="smOrder" type="button" title="Same motion, new order"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3.5c5 0 5 10 10 10H20M4 17h3.5c1.6 0 2.7-1 3.6-2.3M13.4 9.3C14.3 8 15.5 7 17.5 7H20M17.5 4L20.5 7l-3 3M17.5 14l3 3-3 3"/></svg>Shuffle order</button></div>
+      <div class="dock" data-easy id="ezDockP" hidden><button class="btn" id="ezShuf" data-ic="mix" type="button">Shuffle</button><button class="btn pri" data-ezmake data-ic="save" type="button">Make my video</button></div>
+    </div>
+    <div class="pane" id="p-bgx" hidden>
+      <div class="card">
+        <div class="hd"><h3>Looks</h3><button class="lk none" type="button" data-none="all" aria-pressed="false" title="Clear the whole backdrop: a plain colour, no effects">None</button></div>
+        <div class="stfilter" id="bgCat" role="group" aria-label="Show looks"></div>
+        <div class="bgtpl" id="bgTpl"></div>
+      </div>
+      <div class="card">
+        <h3>Colours</h3>
+        <div class="bgcols" id="bgCols"></div>
+        <div class="pals" id="bgPal" role="group" aria-label="Ready-made palettes"></div>
+        <div class="duo"><button class="btn sm" id="bgMatch" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 7.5l3-3a2.1 2.1 0 013 3l-3 3m-3-3l3 3m-3-3L5 16v3h3l8.5-8.5"/></svg>Match my flyers</button><button class="btn sm" id="bgMix" data-ic="mix" type="button">Shuffle order</button><button class="btn sm" id="bgLight" data-ic="sun" type="button">Lighter</button><button class="btn sm" id="bgDark" data-ic="moon" type="button">Darker</button></div>
+        <p class="note" id="bgNote" role="status"></p>
+      </div>
+      <div class="card" data-pro>
+        <div class="hd"><h3>Movement</h3><button class="lk none" type="button" data-none="move" aria-pressed="false" title="Hold the backdrop still">None</button></div>
+        <div class="row"><label for="bgType" data-ic="tag">Type</label><select id="bgType"><option value="fx">Moving look</option><option value="linear">Linear gradient</option><option value="radial">Radial gradient</option><option value="conic">Conic gradient</option><option value="mesh">Soft mesh</option><option value="solid">One colour</option></select></div>
+        <div class="row"><label for="bgSpeed" data-ic="quick">Speed</label><div class="rng"><input type="range" id="bgSpeed" min="0.3" max="3" step="0.1"><span class="val" id="vBgSpeed"></span></div></div>
+        <div class="onlyfx"><div class="row"><label for="bgAmt" data-ic="bolt">Strength</label><div class="rng"><input type="range" id="bgAmt" min="0" max="1" step="0.01"><span class="val" id="vBgAmt"></span></div></div>
+        <div class="row"><label for="bgDetail" data-ic="size">Size</label><div class="rng"><input type="range" id="bgDetail" min="0.5" max="2" step="0.05"><span class="val" id="vBgDetail"></span></div></div></div>
+        <div class="nofx"><div class="row"><label for="bgAngle" data-ic="angle">Angle</label><div class="rng"><input type="range" id="bgAngle" min="0" max="360" step="1"><span class="val" id="vBgAngle"></span></div></div>
+        <div class="row"><label for="bgAnim" data-ic="wave">Animate</label><select id="bgAnim"><option value="none">Still</option><option value="rotate">Rotate</option><option value="drift">Drift</option><option value="pulse">Pulse</option><option value="flow">Flow</option></select></div></div>
+      </div>
+      <div class="card" id="overCard">
+        <div class="hd"><h3>Effect on top</h3><button class="lk none" type="button" data-none="over" aria-pressed="false" title="Take the effect and the snow away">None</button></div>
+        <div class="ovs" id="bgOvs" role="group" aria-label="Effect on top"></div>
+        <select id="bgOver" hidden aria-hidden="true" tabindex="-1"><option value="none">None</option><option value="dust">Dust</option><option value="confetti">Confetti</option><option value="leak">Light leak</option><option value="sparkle">Sparkles</option><option value="beams">Beams</option><option value="sweep">Light sweep</option><option value="bokeh">Bokeh</option><option value="orbs">Glow orbs</option><option value="rings">Rings</option><option value="streaks">Speed lines</option></select>
+        <div class="ovset" id="snowSet" hidden>
+          <h4 class="stlab">Snow</h4>
+          <input type="checkbox" id="snowOn" hidden aria-hidden="true" tabindex="-1">
+          <div class="dial"><i class="dico"><svg viewBox="0 0 40 40" aria-hidden="true"><g style="opacity:clamp(.1,calc(var(--v)*3 - -1),1)"><path d="M20.0 14.0L20.0 28.0M13.9 17.5L26.1 24.5M13.9 24.5L26.1 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g><g style="opacity:clamp(.1,calc(var(--v)*3 - 0.3),1)"><path d="M9.0 6.4L9.0 13.6M5.9 8.2L12.1 11.8M5.9 11.8L12.1 8.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g><g style="opacity:clamp(.1,calc(var(--v)*3 - 0.8),1)"><path d="M31.0 27.2L31.0 34.8M27.7 29.1L34.3 32.9M27.7 32.9L34.3 29.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g><g style="opacity:clamp(.1,calc(var(--v)*3 - 1.3),1)"><path d="M31.0 5.8L31.0 12.2M28.2 7.4L33.8 10.6M28.2 10.6L33.8 7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g><g style="opacity:clamp(.1,calc(var(--v)*3 - 1.8),1)"><path d="M9.0 29.0L9.0 35.0M6.4 30.5L11.6 33.5M6.4 33.5L11.6 30.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></svg></i><label for="snowAmt">Amount</label><span class="val" id="vSnow"></span><input type="range" id="snowAmt" min="5" max="220" step="1"></div><div class="dial"><i class="dico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20.0 23.5L20.0 34.5M15.2 26.2L24.8 31.8M15.2 31.8L24.8 26.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g class="rush"><path d="M20 21V6M13 23V12M27 23V12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g></svg></i><label for="snowSpeed">Speed</label><span class="val" id="vSnowSp"></span><input type="range" id="snowSpeed" min="0.4" max="4" step="0.1"></div><div class="dial"><i class="dico"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3" opacity=".45"/><g class="grow"><path d="M20.0 7.0L20.0 33.0M8.7 13.5L31.3 26.5M8.7 26.5L31.3 13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g></svg></i><label for="snowSize">Flake size</label><span class="val" id="vSnowSz"></span><input type="range" id="snowSize" min="0.5" max="2.5" step="0.05"></div><div class="dial"><i class="dico"><svg viewBox="0 0 40 40" aria-hidden="true"><g class="lean"><path d="M13.0 8.0L13.0 16.0M9.5 10.0L16.5 14.0M9.5 14.0L16.5 10.0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M27.0 14.0L27.0 22.0M23.5 16.0L30.5 20.0M23.5 20.0L30.5 16.0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M15.0 24.0L15.0 32.0M11.5 26.0L18.5 30.0M11.5 30.0L18.5 26.0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M13 4v3M27 8v5M15 18v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></g></svg></i><label for="snowWind">Wind</label><span class="val" id="vSnowW"></span><input type="range" id="snowWind" min="-1" max="1" step="0.1"></div>
+          <div class="row"><label for="snowColor" data-ic="drop">Colour</label><input type="color" id="snowColor"></div>
+          <div class="row check"><label for="snowCrys" data-ic="flake">Mix in real snowflakes</label><span class="sw"><input type="checkbox" id="snowCrys"><i></i></span></div>
+        </div>
+        <div class="ovset" id="overSet" hidden>
+          <h4 class="stlab" id="overName">Effect</h4>
+          <div class="row"><label for="bgOverAmt" data-ic="bolt">Strength</label><div class="rng"><input type="range" id="bgOverAmt" min="0" max="1" step="0.01"><span class="val" id="vBgOverAmt"></span></div></div>
+          <div class="row"><label for="bgOverC" data-ic="drop">Colour</label><input type="color" id="bgOverC"></div>
+          <div class="row check"><label for="bgFront" data-ic="front">In front of everything</label><span class="sw"><input type="checkbox" id="bgFront"><i></i></span></div>
+        </div>
+        <p class="note" data-pro>Snow falls in front and mixes with any other effect.</p>
+      </div>
+      <div class="card fold" data-pro>
+        <div class="hd"><h3>Finish</h3><button class="lk none" type="button" data-none="finish" aria-pressed="false" title="No grain, dark edges or pattern">None</button></div>
+        <div class="row"><label for="bgGrain" data-ic="grain">Film grain</label><div class="rng"><input type="range" id="bgGrain" min="0" max="1" step="0.01"><span class="val" id="vBgGrain"></span></div></div>
+        <div class="row"><label for="bgVig" data-ic="edges">Dark edges</label><div class="rng"><input type="range" id="bgVig" min="0" max="0.8" step="0.01"><span class="val" id="vBgVig"></span></div></div>
+        <div class="row"><label for="bgTex" data-ic="grid">Pattern</label><select id="bgTex"><option value="none">None</option><option value="paper">Paper</option><option value="dots">Dots</option><option value="grid">Grid</option><option value="lines">Scanlines</option><option value="diag">Diagonal lines</option></select></div>
+        <div id="bgTexOpts"><div class="row"><label for="bgTexAmt" data-ic="bolt">Strength</label><div class="rng"><input type="range" id="bgTexAmt" min="0" max="0.8" step="0.01"><span class="val" id="vBgTexAmt"></span></div></div>
+        <div class="row"><label for="bgTexC" data-ic="drop">Colour</label><input type="color" id="bgTexC"></div>
+        <div class="row check"><label for="bgTexMove" data-ic="wave">Let the pattern drift</label><span class="sw"><input type="checkbox" id="bgTexMove"><i></i></span></div></div>
+      </div>
+      <div class="card fold">
+        <div class="hd"><h3>Your own photo</h3><button class="lk none" type="button" data-none="photo" aria-pressed="false" title="Take the photo away">None</button></div>
+        <div class="file"><button class="btn" type="button" data-ic="up2" style="width:100%">Use a photo as the backdrop</button><input type="file" id="bgImgFile" accept="image/*" aria-label="Upload background image"></div>
+        <div id="bgImgOpts" hidden>
+          <div class="row"><span data-ic="whole">Fit</span><select id="bgFit" class="chips" aria-label="Image fit"><option value="cover">Fill</option><option value="contain">Whole photo</option></select></div>
+          <div class="row" data-pro><label for="bgMotion" data-ic="cam">Camera</label><select id="bgMotion"><option value="none">Still</option><option value="kenburns">Slow drift</option><option value="pan">Side to side</option><option value="zoom">Zoom in and out</option></select></div>
+          <div class="row" data-pro><label for="bgBlur" data-ic="soft">Blur</label><div class="rng"><input type="range" id="bgBlur" min="0" max="40" step="1"><span class="val" id="vBgBlur"></span></div></div>
+          <div class="row" data-pro><label for="bgDim" data-ic="half">Tint</label><div class="rng"><input type="range" id="bgDim" min="0" max="0.85" step="0.01"><span class="val" id="vBgDim"></span></div></div>
+          <div class="row" data-pro><label for="bgDimC" data-ic="drop">Tint colour</label><input type="color" id="bgDimC"></div>
+          <button class="btn sm" id="bgImgOff" data-ic="bin" type="button" style="width:100%">Remove photo</button>
+        </div>
+      </div>
+      <p class="note tail" data-pro>Every backdrop loops cleanly with your video. The thin arcs are in Look.</p>
+    </div>
+    <div class="pane" id="p-layers" hidden>
+      <div class="card">
+        <h3>Add a layer</h3>
+        <div class="addgrid">
+          <button class="add" id="bAddText" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>Text</span></button>
+          <div class="file"><button class="add" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M4 16l4.5-4.5 3.5 3.5 3-3 5 5"/><circle cx="15.5" cy="9" r="1"/></svg><span>Image</span></button><input type="file" id="imgFile" accept="image/*,.psd,.psb,.pdf,.ai,.plp" multiple aria-label="Add image layers"></div>
+          <button class="add" id="bAddShape" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M14.5 12H18a2 2 0 012 2v4a2 2 0 01-2 2h-4a2 2 0 01-2-2v-1"/></svg><span>Shape</span></button>
+          <button class="add" id="bAddGrid" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg><span>Grid</span></button>
+          <div class="file"><button class="add" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9.5 12.5h5M9.5 16h3"/></svg><span>File</span></button><input type="file" id="psdFile" accept=".psd,.psb,.pdf,.ai,.plp,.svg" aria-label="Import a design file"></div>
+        </div>
+        <p class="note" id="layerMsg">Drag any layer on the preview. Right-click it for more.</p>
+      </div>
+      <div class="card" id="entCard">
+        <h3>How a design comes in</h3>
+        <select id="psdStyle" hidden aria-hidden="true" tabindex="-1"></select>
+        <div class="tiles four" id="entGrid" role="group" aria-label="How design layers come in"></div>
+        <div class="row"><label for="psdStep" data-ic="gap">Wait between</label><div class="rng"><input type="range" id="psdStep" min="0" max="0.4" step="0.01" value="0.09"><span class="val">0.09 s</span></div></div>
+        <div class="row check"><label for="psdAnim" data-ic="steps">One after another</label><span class="sw"><input type="checkbox" id="psdAnim" checked><i></i></span></div>
+        <div class="row check"><label for="psdOnly" data-ic="solo">Show only the design</label><span class="sw"><input type="checkbox" id="psdOnly"><i></i></span></div>
+        <button class="btn wide" id="entGo" data-ic="play" type="button" hidden>Play this on my design layers</button>
+      </div>
+      <div class="card"><h3>Elements</h3><div class="tiles three" id="elGrid"></div><p class="note">Tap to add at the playhead, or drag onto the canvas. Text and its animations live in the Text tab.</p></div>
+      <div class="card" id="lyCard"><h3>All layers</h3><div id="lySlot"></div><p class="note">The top one is in front. Tap the pictures to pick more than one, and drag a picture to move that layer.</p></div>
+      <div class="card" id="insp" hidden><h3 id="inspTitle">Layer</h3><div id="inspBody"></div></div>
+      <div class="card" id="efCard" hidden><div class="hd"><h3>Effects</h3><button class="lk none" id="efAdd" type="button" aria-haspopup="dialog" aria-expanded="false">Add effect</button></div><div id="efLooks" hidden><span class="fl">Made for this layer</span><div class="efg" id="efLg" role="group" aria-label="Ready looks for this layer"></div></div><p class="note" id="efNone"></p><div id="efList"></div></div>
+      <div class="dock" id="lyDock" hidden></div>
+    </div>
+
+    <div class="pane" id="p-ai" hidden>
+      <p class="note" id="aiNote">Checking whether Claude is available…</p>
+      <div class="card">
+        <h3>Vector asset drawn by Claude</h3>
+        <textarea id="aiAsset" aria-label="Describe the asset you want" rows="2" placeholder="e.g. a glossy gift box with a lime ribbon"></textarea>
+        <select id="aiStyle" hidden aria-hidden="true" tabindex="-1"><option value="glossy">Glossy 3D</option><option value="clay">Soft clay</option><option value="flat">Flat</option><option value="sticker">Sticker</option><option value="line">Line art</option><option value="badge">Badge</option><option value="neon">Neon</option><option value="paper">Paper cut</option></select>
+        <h4 class="stlab">Style</h4>
+        <div class="tiles arts" data-for="aiStyle" role="group" aria-label="Asset style"><button type="button" class="tile" data-v="glossy" aria-pressed="false"><i class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="ag1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d4f55c"/><stop offset="1" stop-color="#6d9014"/></linearGradient><linearGradient id="ag2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f0ffae"/><stop offset="1" stop-color="#a2cb25"/></linearGradient><linearGradient id="ag3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#b4bda2"/></linearGradient><linearGradient id="ag4"><stop stop-opacity=".22"/><stop offset=".3" stop-opacity="0"/><stop offset="1" stop-opacity=".34"/></linearGradient></defs><ellipse cx="32" cy="56" rx="18" ry="3" fill="#000" opacity=".45"/><rect x="15" y="31" width="34" height="23" rx="5" fill="url(#ag1)"/><rect x="15" y="31" width="34" height="23" rx="5" fill="url(#ag4)"/><rect x="28" y="33" width="8" height="21" fill="url(#ag3)"/><rect x="12" y="23" width="40" height="10" rx="4" fill="url(#ag2)"/><rect x="28" y="23" width="8" height="10" fill="#fff"/><path d="M32 23C28 10 14 8.5 15.5 16.5 16.5 22.2 25.5 23.5 32 23zM32 23C36 10 50 8.5 48.5 16.5 47.5 22.2 38.5 23.5 32 23z" fill="url(#ag3)"/><ellipse cx="22" cy="15.5" rx="3.4" ry="1.7" fill="#fff" transform="rotate(24 22 15.5)"/><ellipse cx="43" cy="14.5" rx="3" ry="1.5" fill="#fff" transform="rotate(-24 43 14.5)"/><circle cx="32" cy="22.5" r="3.8" fill="url(#ag3)"/><rect x="15" y="24.6" width="11" height="2.4" rx="1.2" fill="#fff" opacity=".85"/><rect x="18" y="36" width="3" height="13" rx="1.5" fill="#fff" opacity=".55"/></svg></i><span>Glossy 3D</span></button><button type="button" class="tile" data-v="clay" aria-pressed="false"><i class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="ac1" cx=".34" cy=".22" r=".95"><stop stop-color="#e2f79b"/><stop offset=".55" stop-color="#bfe04a"/><stop offset="1" stop-color="#83a522"/></radialGradient><radialGradient id="ac2" cx=".34" cy=".22" r=".95"><stop stop-color="#f1ffc0"/><stop offset=".55" stop-color="#cdec5e"/><stop offset="1" stop-color="#93b72b"/></radialGradient><radialGradient id="ac3" cx=".34" cy=".22" r=".95"><stop stop-color="#fff6ec"/><stop offset=".55" stop-color="#ffd9c9"/><stop offset="1" stop-color="#d99a86"/></radialGradient><radialGradient id="ac4" cx=".34" cy=".22" r=".95"><stop stop-color="#fffaf4"/><stop offset=".55" stop-color="#ffcfba"/><stop offset="1" stop-color="#cf8a75"/></radialGradient></defs><ellipse cx="32" cy="56" rx="21" ry="4" fill="#000" opacity=".4"/><rect x="13" y="29" width="38" height="26" rx="10" fill="url(#ac1)"/><rect x="26" y="31" width="12" height="24" rx="5" fill="url(#ac3)"/><rect x="9" y="21" width="46" height="13.5" rx="6.7" fill="url(#ac2)"/><rect x="26" y="21" width="12" height="13.5" rx="4" fill="url(#ac3)"/><ellipse cx="22.5" cy="15" rx="9" ry="6.5" transform="rotate(20 22.5 15)" fill="url(#ac3)"/><ellipse cx="41.5" cy="15" rx="9" ry="6.5" transform="rotate(-20 41.5 15)" fill="url(#ac3)"/><circle cx="32" cy="18.5" r="5.4" fill="url(#ac4)"/></svg></i><span>Soft clay</span></button><button type="button" class="tile" data-v="flat" aria-pressed="false"><i class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="15" y="31" width="34" height="23" rx="3" fill="#a5cc22"/><rect x="12" y="23" width="40" height="10" rx="3" fill="#c8f135"/><rect x="28" y="33" width="8" height="21" fill="#dfe4d3"/><rect x="28" y="23" width="8" height="10" fill="#f3f4f2"/><path d="M32 23C28 10 14 8.5 15.5 16.5 16.5 22.2 25.5 23.5 32 23zM32 23C36 10 50 8.5 48.5 16.5 47.5 22.2 38.5 23.5 32 23z" fill="#f3f4f2"/><circle cx="32" cy="22.5" r="3.4" fill="#cfd6bf"/></svg></i><span>Flat</span></button><button type="button" class="tile" data-v="sticker" aria-pressed="false"><i class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-9 32 34) translate(3.2 3.6) scale(.9)"><g transform="translate(1.5 3)" opacity=".5"><g fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round"><rect x="15" y="31" width="34" height="23" rx="3"/><rect x="12" y="23" width="40" height="10" rx="3"/><path d="M32 23C28 10 14 8.5 15.5 16.5 16.5 22.2 25.5 23.5 32 23zM32 23C36 10 50 8.5 48.5 16.5 47.5 22.2 38.5 23.5 32 23z"/></g></g><g fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"><rect x="15" y="31" width="34" height="23" rx="3"/><rect x="12" y="23" width="40" height="10" rx="3"/><path d="M32 23C28 10 14 8.5 15.5 16.5 16.5 22.2 25.5 23.5 32 23zM32 23C36 10 50 8.5 48.5 16.5 47.5 22.2 38.5 23.5 32 23z"/></g><rect x="15" y="31" width="34" height="23" rx="3" fill="#ff5b78"/><rect x="12" y="23" width="40" height="10" rx="3" fill="#ff7d95"/><rect x="28" y="33" width="8" height="21" fill="#ffe45c"/><rect x="28" y="23" width="8" height="10" fill="#ffe45c"/><path d="M32 23C28 10 14 8.5 15.5 16.5 16.5 22.2 25.5 23.5 32 23zM32 23C36 10 50 8.5 48.5 16.5 47.5 22.2 38.5 23.5 32 23z" fill="#ffe45c"/><circle cx="32" cy="22.5" r="3.4" fill="#f0c92b"/></g></svg></i><span>Sticker</span></button><button type="button" class="tile" data-v="line" aria-pressed="false"><i class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#f3f4f2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M15.5 33v18a3 3 0 003 3h27a3 3 0 003-3V33"/><rect x="12" y="23" width="40" height="10" rx="3"/><path d="M28 23v31M36 23v31"/><path d="M32 23C28 10 14 8.5 15.5 16.5 16.5 22.2 25.5 23.5 32 23zM32 23C36 10 50 8.5 48.5 16.5 47.5 22.2 38.5 23.5 32 23z" stroke="#c8f135"/></g></svg></i><span>Line art</span></button><button type="button" class="tile" data-v="badge" aria-pressed="false"><i class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 42l-5 18 8-3.5 5 6.5 4-15zM44 42l5 18-8-3.5-5 6.5-4-15z" fill="#7d9f1b"/><path d="M57.0 28.0L53.2 31.7L55.5 36.6L50.6 38.8L51.2 44.1L45.8 44.5L44.5 49.7L39.4 48.2L36.3 52.6L32.0 49.5L27.7 52.6L24.6 48.2L19.5 49.7L18.2 44.5L12.8 44.1L13.4 38.8L8.5 36.6L10.8 31.7L7.0 28.0L10.8 24.3L8.5 19.4L13.4 17.2L12.8 11.9L18.2 11.5L19.5 6.3L24.6 7.8L27.7 3.4L32.0 6.5L36.3 3.4L39.4 7.8L44.5 6.3L45.8 11.5L51.2 11.9L50.6 17.2L55.5 19.4L53.2 24.3z" fill="#c8f135" stroke="#c8f135" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="28" r="18.5" fill="none" stroke="#10130a" stroke-width="1.4" stroke-dasharray="2.2 2.6"/><g transform="translate(14.4 9.7) scale(.55)" fill="#10130a"><rect x="15" y="35" width="34" height="19" rx="3"/><rect x="12" y="23" width="40" height="9.5" rx="3"/><path d="M32 23C28 10 14 8.5 15.5 16.5 16.5 22.2 25.5 23.5 32 23zM32 23C36 10 50 8.5 48.5 16.5 47.5 22.2 38.5 23.5 32 23z" fill="none" stroke="#10130a" stroke-width="4.5"/><rect x="29" y="35" width="6" height="19" fill="#c8f135"/></g></svg></i><span>Badge</span></button><button type="button" class="tile" data-v="neon" aria-pressed="false"><i class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><filter id="an1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g fill="none" stroke-linejoin="round" stroke-linecap="round"><g filter="url(#an1)" stroke-width="5"><g stroke="#c8f135"><path d="M15.5 33v18a3 3 0 003 3h27a3 3 0 003-3V33"/><rect x="12" y="23" width="40" height="10" rx="3"/><path d="M28 23v31M36 23v31"/></g><path d="M32 23C28 10 14 8.5 15.5 16.5 16.5 22.2 25.5 23.5 32 23zM32 23C36 10 50 8.5 48.5 16.5 47.5 22.2 38.5 23.5 32 23z" stroke="#ff4fa3"/></g><g stroke-width="1.7"><g stroke="#f3ffc9"><path d="M15.5 33v18a3 3 0 003 3h27a3 3 0 003-3V33"/><rect x="12" y="23" width="40" height="10" rx="3"/><path d="M28 23v31M36 23v31"/></g><path d="M32 23C28 10 14 8.5 15.5 16.5 16.5 22.2 25.5 23.5 32 23zM32 23C36 10 50 8.5 48.5 16.5 47.5 22.2 38.5 23.5 32 23z" stroke="#ffd6ea"/></g></g></svg></i><span>Neon</span></button><button type="button" class="tile" data-v="paper" aria-pressed="false"><i class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><filter id="ap1" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.3" flood-opacity=".55"/></filter></defs><g filter="url(#ap1)"><path d="M14.5 31.5L49.8 30.8 48.9 54.6 15.2 53.7z" fill="#8fb31c"/></g><g filter="url(#ap1)"><path d="M27.6 31L36.6 31.3 36 54.2 28.2 53.9z" fill="#eef0e6"/></g><g filter="url(#ap1)"><path d="M11.4 23.6L52.3 22.7 52.8 32.9 11.9 33.6z" fill="#c8f135"/></g><g filter="url(#ap1)"><path d="M27.4 23.2L36.7 22.9 36.9 33.2 27.7 33.4z" fill="#fff"/></g><g filter="url(#ap1)"><path d="M32 23.5L13.5 19.5 17 8.5 27 12z" fill="#fff"/></g><g filter="url(#ap1)"><path d="M32 23.5L50.5 18.8 46.5 8 37 12z" fill="#e3e7d8"/></g></svg></i><span>Paper cut</span></button></div>
+        <div class="duo"><button class="btn pri" id="bAiAsset" data-ic="spark" type="button" disabled>Generate layer</button><button class="btn" id="bAiStop" data-ic="stop" type="button" hidden>Stop</button></div>
+        <p class="msg" id="aiOut" role="status"></p>
+      </div>
+      <div class="card">
+        <h3>Image prompt for ChatGPT or Claude</h3>
+        <textarea id="aiImg" aria-label="Describe the picture you need" rows="2" placeholder="What asset do you need? e.g. iPhone 17 Pro in a Santa hat"></textarea>
+        <div class="duo"><button class="btn sm" id="bAiPrompt" data-ic="edit" type="button" disabled>Write with Claude</button><button class="btn sm" id="bLocalPrompt" data-ic="bolt" type="button">Quick prompt</button></div>
+        <textarea id="aiPrompt" rows="5" aria-label="Image prompt"></textarea>
+        <div class="ai-links"><button class="add" id="bCopyPrompt" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM15 9V4H4v11h5"/></svg><span>Copy</span></button><a class="add" id="aOpenGpt" target="_blank" rel="noopener" href="https://chatgpt.com/" aria-label="Open in ChatGPT"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg><span>ChatGPT</span></a><a class="add" id="aOpenClaude" target="_blank" rel="noopener" href="https://claude.ai/new" aria-label="Open in Claude"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg><span>Claude</span></a></div>
+        <div class="file"><button class="btn sm" type="button" data-ic="up2">Add the PNG as a layer</button><input type="file" id="aiBack" accept="image/*" multiple aria-label="Upload generated image"></div>
+        <p class="msg" id="aiOut2" role="status"></p>
+      </div>
+      <div class="card">
+        <h3>Headline ideas from your flyers</h3>
+        <button class="btn" id="bAiHead" data-ic="bulb" type="button" disabled>Suggest headlines</button>
+        <div id="aiHeads"></div>
+        <p class="msg" id="aiOut3" role="status"></p>
+      </div>
+    </div>
+
+    <div class="pane" id="p-more" hidden><div class="morelist"><button type="button" data-go="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 010 6M18 6.500a8 8 0 010 11"/></svg>Sound</button><button type="button" data-go="layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5" stroke-linecap="round"/></svg>Layers</button><button type="button" data-go="anim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l5 5-5 5-5-5z"/><path d="M3 20c4-6 14-6 18 0" stroke-linecap="round"/></svg>Animate</button><button type="button" data-go="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8.5 13l-2 8 5.5-3 5.5 3-2-8"/></svg>Brand</button><button type="button" data-only="show" data-go="scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Look</button><button type="button" data-go="ai"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 2l2.2 6.3L19.5 10l-6.3 2.2L11 18.5l-2.2-6.3L2.5 10l6.3-1.7z"/><path d="M19 14l1 2.6 2.6 1-2.6 1L19 21.2l-1-2.6-2.6-1 2.6-1z"/></svg>AI</button><button type="button" data-go="grid"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg>Grid</button><button type="button" data-go="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Export</button><button type="button" data-go="size"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="9" height="14" rx="1.5"/><path d="M17 9h3v12H8v-1"/></svg>Canvas size</button><button type="button" data-go="prefs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.2 14.6a1.6 1.6 0 00.3 1.8l.1.1a1.95 1.95 0 01-2.8 2.8l-.1-.1a1.6 1.6 0 00-2.7 1.1v.3a1.95 1.95 0 01-3.9 0v-.2a1.6 1.6 0 00-2.8-1.1l-.1.1a1.95 1.95 0 01-2.8-2.8l.1-.1a1.6 1.6 0 00-1.1-2.7h-.3a1.95 1.95 0 010-3.9h.2a1.6 1.6 0 001.1-2.8l-.1-.1a1.95 1.95 0 012.8-2.8l.1.1a1.6 1.6 0 001.8.3h.1a1.6 1.6 0 001-1.5v-.2a1.95 1.95 0 013.9 0v.1a1.6 1.6 0 002.7 1.1l.1-.1a1.95 1.95 0 012.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8v.1a1.6 1.6 0 001.5 1h.2a1.95 1.95 0 010 3.900h-.1a1.6 1.6 0 00-1.600 1z"/></svg>Settings</button><button type="button" data-go="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg>Light or dark</button><button type="button" data-go="redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg>Redo</button></div></div>
+    <div class="pane" id="p-export" hidden>
+      <div class="fmts" id="exFmt" role="tablist" aria-label="What to make">
+        <button type="button" role="tab" data-x="mp4" aria-selected="true"><svg viewBox="0 0 44 44" aria-hidden="true"><rect class="a1" x="10" y="5" width="24" height="34" rx="6"/><path class="a2" d="M19 16.5v11l9-5.5z"/></svg><span><b>Video</b><small>MP4 for posts, reels and ads</small></span></button><button type="button" role="tab" data-x="gif" aria-selected="false"><svg viewBox="0 0 44 44" aria-hidden="true"><rect class="a3" x="5" y="13" width="20" height="20" rx="5"/><rect class="a4" x="11" y="11" width="22" height="22" rx="5.5"/><rect class="a1" x="17" y="9" width="24" height="24" rx="6"/><path class="a2" d="M29 14.5l1.9 4.6 4.6 1.9-4.6 1.9-1.9 4.6-1.9-4.6-4.6-1.9 4.6-1.9z"/></svg><span><b>GIF</b><small>For logos, stickers and email</small></span></button><button type="button" role="tab" data-x="png" data-pro aria-selected="false"><svg viewBox="0 0 44 44" aria-hidden="true"><rect class="a1" x="5" y="11" width="34" height="22" rx="6"/><path class="a2s" d="M16.5 11v22M27.5 11v22"/><path class="a2" d="M9 16h3.5v3.5H9zM12.5 19.5H16V23h-3.5zM9 23h3.5v3.5H9zM31 16h3.5v3.5H31zM31 23h3.5v3.5H31z"/></svg><span><b>Frames</b><small>Clear PNGs for After Effects</small></span></button><button type="button" role="tab" data-x="still" aria-selected="false"><svg viewBox="0 0 44 44" aria-hidden="true"><rect class="a1" x="7" y="8" width="30" height="28" rx="7"/><path class="a2" d="M10 31l8.5-9 6 6 4-4 6 7.5a4 4 0 01-3 1.5H13a4 4 0 01-3-2z"/><circle class="a2" cx="28.5" cy="16.5" r="3"/></svg><span><b>Picture</b><small>This moment as one PNG</small></span></button>
+      </div>
+      <div class="card stcard" data-pro><dl class="stats"><div><dt>Length</dt><dd id="xLen"></dd></div><div><dt>Size</dt><dd id="xSize"></dd></div><div><dt>Frames</dt><dd id="xFrames"></dd></div><div><dt>File</dt><dd id="xFile"></dd></div></dl><p class="note" id="lenNote"></p></div>
+      <div class="card" data-xp="mp4">
+        <h3>Quality</h3>
+        <select id="res" hidden aria-hidden="true" tabindex="-1"><option value="1">1080p</option><option value="2">4K</option></select>
+        <div class="picks" data-for="res" role="group" aria-label="Quality" style="--n:2"><button type="button" data-v="1" aria-pressed="false"><i class="art"><svg viewBox="0 0 44 30" aria-hidden="true"><rect class="g" x="1" y="1" width="42" height="28" rx="4"/><rect class="f" x="11.6" y="8.2" width="20.8" height="13.5" rx="3"/></svg></i><b>1080p</b><small id="res1"></small></button><button type="button" data-v="2" aria-pressed="false"><i class="art"><svg viewBox="0 0 44 30" aria-hidden="true"><rect class="g" x="1" y="1" width="42" height="28" rx="4"/><rect class="f" x="2.0" y="2.0" width="40.0" height="26.0" rx="3"/></svg></i><b>4K</b><small id="res2"></small></button></div>
+        <h4 class="stlab" data-pro>Smoothness</h4>
+        <select id="fps" hidden aria-hidden="true" tabindex="-1"><option value="30">30 fps</option><option value="60">60 fps</option></select>
+        <div class="picks" data-pro data-for="fps" role="group" aria-label="Smoothness" style="--n:2"><button type="button" data-v="30" aria-pressed="false"><i class="art"><svg viewBox="0 0 44 30" aria-hidden="true"><rect class="f" x="2.00" y="8.9" width="4.33" height="12.1" rx="1.40" opacity="0.46"/><rect class="f" x="8.83" y="5.3" width="4.33" height="19.3" rx="1.40" opacity="0.57"/><rect class="f" x="15.67" y="3.3" width="4.33" height="23.5" rx="1.40" opacity="0.68"/><rect class="f" x="22.50" y="3.3" width="4.33" height="23.5" rx="1.40" opacity="0.78"/><rect class="f" x="29.33" y="5.3" width="4.33" height="19.3" rx="1.40" opacity="0.89"/><rect class="f" x="36.17" y="8.9" width="4.33" height="12.1" rx="1.40" opacity="1.00"/></svg></i><b>30 fps</b><small>Like most posts</small></button><button type="button" data-v="60" aria-pressed="false"><i class="art"><svg viewBox="0 0 44 30" aria-hidden="true"><rect class="f" x="2.00" y="10.0" width="2.17" height="10.1" rx="1.08" opacity="0.40"/><rect class="f" x="5.42" y="7.9" width="2.17" height="14.1" rx="1.08" opacity="0.46"/><rect class="f" x="8.83" y="6.1" width="2.17" height="17.7" rx="1.08" opacity="0.51"/><rect class="f" x="12.25" y="4.7" width="2.17" height="20.7" rx="1.08" opacity="0.57"/><rect class="f" x="15.67" y="3.6" width="2.17" height="22.8" rx="1.08" opacity="0.62"/><rect class="f" x="19.08" y="3.1" width="2.17" height="23.9" rx="1.08" opacity="0.68"/><rect class="f" x="22.50" y="3.1" width="2.17" height="23.9" rx="1.08" opacity="0.73"/><rect class="f" x="25.92" y="3.6" width="2.17" height="22.8" rx="1.08" opacity="0.78"/><rect class="f" x="29.33" y="4.7" width="2.17" height="20.7" rx="1.08" opacity="0.84"/><rect class="f" x="32.75" y="6.1" width="2.17" height="17.7" rx="1.08" opacity="0.89"/><rect class="f" x="36.17" y="7.9" width="2.17" height="14.1" rx="1.08" opacity="0.95"/><rect class="f" x="39.58" y="10.0" width="2.17" height="10.1" rx="1.08" opacity="1.00"/></svg></i><b>60 fps</b><small>Extra smooth, slower to make</small></button></div>
+        <p class="note" id="boardHint" hidden></p>
+      </div>
+      <div class="card" data-xp="gif" hidden>
+        <h3>GIF size</h3>
+        <select id="gifW" hidden aria-hidden="true" tabindex="-1"><option value="360">360</option><option value="540" selected>540</option><option value="720">720</option></select>
+        <div class="picks" data-for="gifW" role="group" aria-label="GIF width" style="--n:3"><button type="button" data-v="360" aria-pressed="false"><i class="art"><svg viewBox="0 0 44 30" aria-hidden="true"><rect class="g" x="1" y="1" width="42" height="28" rx="4"/><rect class="f" x="13.6" y="9.5" width="16.8" height="10.9" rx="3"/></svg></i><b>Small</b><small>360 px</small></button><button type="button" data-v="540" aria-pressed="false"><i class="art"><svg viewBox="0 0 44 30" aria-hidden="true"><rect class="g" x="1" y="1" width="42" height="28" rx="4"/><rect class="f" x="8.4" y="6.2" width="27.2" height="17.7" rx="3"/></svg></i><b>Medium</b><small>540 px</small></button><button type="button" data-v="720" aria-pressed="false"><i class="art"><svg viewBox="0 0 44 30" aria-hidden="true"><rect class="g" x="1" y="1" width="42" height="28" rx="4"/><rect class="f" x="2.0" y="2.0" width="40.0" height="26.0" rx="3"/></svg></i><b>Large</b><small>720 px</small></button></div>
+        <div class="row" data-pro><span data-ic="film">Frame rate</span><select id="gifFps" class="chips" aria-label="GIF frame rate"><option value="12">12</option><option value="15" selected>15</option><option value="25">25</option></select></div>
+        <div class="row check"><label for="gifClear" data-ic="clear">See-through background</label><span class="sw"><input type="checkbox" id="gifClear"><i></i></span></div>
+        <p class="note">GIFs hold 256 colours, so use a video for photos.</p>
+      </div>
+      <div class="card" data-xp="png" hidden>
+        <h3>What to include</h3>
+        <select id="layers" hidden aria-hidden="true" tabindex="-1"><option value="ring">3D flyers</option><option value="ringsnow">And snow</option><option value="all">No backdrop</option></select>
+        <div class="picks" data-for="layers" role="group" aria-label="What to include" style="--n:3"><button type="button" data-v="ring" aria-pressed="false"><i class="art"><svg viewBox="0 0 44 30" aria-hidden="true"><rect class="g" x="1" y="1" width="42" height="28" rx="4"/><rect class="f" x="8" y="5" width="6" height="20" rx="3"/><rect class="f" x="17" y="5" width="10" height="20" rx="2"/><rect class="f" x="30" y="5" width="6" height="20" rx="3"/></svg></i><b>3D flyers</b></button><button type="button" data-v="ringsnow" aria-pressed="false"><i class="art"><svg viewBox="0 0 44 30" aria-hidden="true"><rect class="g" x="1" y="1" width="42" height="28" rx="4"/><rect class="f" x="19" y="9" width="6" height="13" rx="2" opacity=".5"/><circle class="f" cx="6" cy="7" r="1.3"/><circle class="f" cx="14" cy="17" r="1.6"/><circle class="f" cx="18" cy="6" r="1"/><circle class="f" cx="27" cy="22" r="1.4"/><circle class="f" cx="30" cy="9" r="1.5"/><circle class="f" cx="38" cy="15" r="1.2"/><circle class="f" cx="8" cy="24" r="1.1"/><circle class="f" cx="37" cy="5" r="1"/></svg></i><b>And snow</b></button><button type="button" data-v="all" aria-pressed="false"><i class="art"><svg viewBox="0 0 44 30" aria-hidden="true"><rect class="g" x="1" y="1" width="42" height="28" rx="4"/><rect class="f" x="6" y="5" width="8" height="4" rx="2"/><rect class="f" x="12" y="11" width="20" height="3" rx="1.5"/><rect class="f" x="15" y="16" width="14" height="10" rx="2" opacity=".6"/></svg></i><b>No backdrop</b></button></div>
+        <p class="note">You get a ZIP of see-through frames to drop on top of footage in After Effects, Premiere or CapCut.</p>
+      </div>
+      <div class="card" data-xp="still" hidden>
+        <h3>This moment</h3>
+        <p class="note">Pause on the frame you like, or drag the playhead there. The picture is saved at full size.</p>
+      </div>
+      <div class="card" id="vCard">
+        <h3>Your videos</h3>
+        <ol class="vlist" id="vList"></ol>
+      </div>
+      <div class="dock" id="exDock"><p class="msg" id="xmsg" role="status"></p>
+        <button class="btn pri wide" data-xp="mp4" id="bMp4" type="button" data-ez="Make my video">Render MP4</button>
+        <button class="btn pri wide" data-xp="gif" id="bGif" type="button" data-ez="Make my GIF" hidden>Render GIF</button>
+        <button class="btn pri wide" data-xp="png" id="bZip" type="button" hidden>Render PNG frames</button>
+        <button class="btn pri wide" data-xp="still" id="bStill" type="button" data-ez="Save this picture" hidden>Save this moment</button></div>
+    </div>
+    </div>
+  </aside>
+  <main class="center">
+    <div class="vbar" role="toolbar" aria-label="Canvas">
+      <div class="ezbar" id="ezBar" data-easy hidden></div>
+      <select id="fmt" class="chips" aria-label="Canvas size"><option value="1x1">1:1</option><option value="4x5">4:5</option><option value="3x4">3:4</option><option value="9x16">9:16</option><option value="4x3">4:3</option><option value="16x9">16:9</option></select><button class="szb" id="szBtn" type="button" aria-haspopup="dialog" aria-expanded="false"><i id="szIc" aria-hidden="true"></i><span class="szn" id="szNow"></span><span class="szm">More sizes</span><svg class="chv" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="vr">
+        <button class="ib" id="vGuides" data-pro type="button" aria-pressed="false" aria-haspopup="dialog" aria-expanded="false" aria-label="Grid and guides" title="Grid and guides (G)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg></button>
+        <span class="zm" data-pro><button class="ib" id="zOut" type="button" aria-label="Zoom out" title="Zoom out (-)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></button><button class="zv" id="zFit" type="button" title="Fit to the window (0)">Fit</button><button class="ib" id="zIn" type="button" aria-label="Zoom in" title="Zoom in (+)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button></span>
+        <button class="btn sm" id="vFull" type="button" title="Full preview (F)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Preview</span></button>
+      </div>
+    </div>
+    <button class="lytab" id="lyTab" type="button" title="Open the Layers panel (L)" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Layers</span><b id="lyTabN"></b></button>
+    <section class="stage">
+    <div class="frame" id="frame">
+      <canvas id="pv" width="540" height="675" tabindex="0" aria-label="Animation preview"></canvas><canvas id="gv" aria-hidden="true"></canvas>
+      <div class="over" id="loading"><div><div class="spin"></div><span id="loadHd">Loading demo flyers</span><p id="loadTxt">0 of 10</p></div></div>
+      <div class="over" id="empty" hidden><div id="emptyShow">Add your flyers to start<p class="lg">Drop your images here, or add them in the Showcase panel.</p><p class="sm">Use the button below.</p></div><div id="emptyPsd" hidden>Open a design to start<p class="lg">Drop a PSD, PDF, SVG or PixelLab file here, or use Open a design in the panel. Your Showcase stays as you left it.</p><p class="sm">Use the button below.</p></div></div>
+      <div class="over" id="calm" hidden><div>Your phone ran out of memory<p>Your project is safe. Open it in the light mode, which uses much less memory, or open the app empty. If you open it empty, your saved project stays as it is.</p><div class="duo"><button class="btn pri" type="button" id="calmGo">Open my project</button><button class="btn" type="button" id="calmNew">Not now</button></div></div></div>
+      <div class="over" id="nogl" hidden><div>This browser can't run the 3D renderer<p>Open the page in a recent Chrome, Edge, Safari or Firefox.</p></div></div>
+    </div>
+    </section>
+    <section class="tlp" id="tlp" aria-label="Timeline">
+      <div class="tlsz" data-pro id="tlSize" role="separator" aria-orientation="horizontal" aria-label="Timeline height" tabindex="0" title="Drag to resize, double-click to reset"></div>
+      <div class="tlh"><b data-pro>Timeline<span id="tlName">Showcase</span></b>
+    <div class="transport">
+      <span class="t" id="tlab">0.0 <span>/ 0.0 s</span></span>
+      <button class="tb" id="tPrev" data-pro type="button" title="Previous keyframe or flyer" aria-label="Previous keyframe"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="tb play" id="bPlay" type="button" aria-label="Pause"></button>
+      <button class="tb" id="tNext" data-pro type="button" title="Next keyframe or flyer" aria-label="Next keyframe"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <button class="tb" id="bHear" type="button"></button>
+      <button class="tb key" id="bKey" data-pro type="button" title="Add a keyframe at the playhead (K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l10 10-10 10L2 12z"/></svg><span>Keyframe</span></button>
+    </div>
+      <input type="range" id="ezSeek" data-easy min="0" max="1000" step="1" value="0" aria-label="Move through the video">
+      <button class="btn sm exitfull" id="vExit" type="button">Exit preview</button>
+      <details class="help" data-pro><summary aria-label="How the timeline works" title="How the timeline works">?</summary><div><p>Move the playhead, then drag something on the preview: that adds a keyframe. The diamond beside a layer adds or removes one too, and so does a double-click (or long press) on its track. Drag a name up or down to restack layers, and drag a layer's bar to move it in time.</p><dl class="kb"><dt><kbd>Space</kbd></dt><dd>Play or pause</dd><dt><kbd>F</kbd></dt><dd>Full preview</dd><dt><kbd>+</kbd><kbd>-</kbd><kbd>0</kbd></dt><dd>Zoom in, out, fit</dd><dt><kbd>L</kbd></dt><dd>Hide or show Layers</dd><dt><kbd>\</kbd></dt><dd>Hide or show the side panel</dd><dt><kbd>K</kbd></dt><dd>Add a keyframe</dd><dt><kbd>Shift</kbd> <kbd>Ctrl</kbd></dt><dd>Click names to pick more layers</dd><dt><kbd>Ctrl</kbd><kbd>E</kbd></dt><dd>Merge the picked layers</dd><dt><kbd>Ctrl</kbd><kbd>]</kbd> <kbd>[</kbd></dt><dd>Bring forward, send back</dd><dt><kbd>Shift</kbd></dt><dd>Click to select more keyframes</dd><dt><kbd>Delete</kbd></dt><dd>Remove the selected keyframes</dd><dt><kbd>Ctrl Z</kbd></dt><dd>Undo, with Shift to redo</dd><dt><kbd>Right-click</kbd></dt><dd>Everything you can do with a layer, flyer or keyframe</dd><dt><kbd>Ctrl D</kbd></dt><dd>Duplicate the selected layer</dd><dt><kbd>Ctrl C</kbd><kbd>V</kbd></dt><dd>Copy and paste a layer</dd><dt><kbd>G</kbd></dt><dd>Grid lines on or off</dd><dt><kbd>Alt</kbd></dt><dd>Drag one piece of a text design on its own</dd></dl><p>Double-click a track to add a keyframe there, or a text layer to change its words.</p></div></details></div>
+      <div class="tlw" data-pro><canvas id="tl" aria-label="Keyframe timeline"></canvas></div>
+    </section>
+  </main>
+  <aside class="props" id="props" aria-label="Properties"><div class="ph"><h2>Properties</h2><span class="phfor" id="prName" hidden></span><button class="ib foldall" type="button" data-foldall aria-label="Close all sections" title="Close all sections"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></svg></button></div><p class="prnone">Open a design or add a layer, and its position, animation and speed show up here.</p><div class="pbody" id="prBody"></div><section class="ly" id="lyPanel" aria-label="Layers">
+    <div class="lysz" id="lySize" role="separator" aria-orientation="horizontal" aria-label="Height of the Layers panel" tabindex="0" title="Drag to resize, double-click to reset"></div>
+    <div class="lyh" id="lyHead"><h2>Layers</h2><span class="lyn" id="lyN" hidden></span><button class="ib" id="lyFold" type="button" aria-expanded="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fd" d="M6 9l6 6 6-6"/><path class="cl" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="lyb" id="lyBody"><div id="lyWrap"><ol id="layerList"></ol><button class="btn sm" id="bRestore" type="button" hidden>Restore</button></div></div>
+    <div class="lyf" id="lyFoot"><div class="mbar" id="mBar" hidden><span id="mCount" hidden></span><input type="text" id="mName" maxlength="60" placeholder="Name the new layer" aria-label="Name for the merged layer" autocomplete="off"><button class="btn pri" id="mGo" type="button" data-ic="merge">Merge 2</button><button class="ib" id="mClr" type="button" aria-label="Clear the selection" title="Let go of them"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="lyt" id="lyTools" role="toolbar" aria-label="Layer tools"><button class="btn sm" id="lyAdd" type="button" aria-haspopup="menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add</span></button><button class="ib" type="button" data-t="merge" title="Merge (Ctrl E)" aria-label="Merge (Ctrl E)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l7 7 7-7M12 12v8"/></svg></button><button class="ib" type="button" data-t="clone" title="Duplicate (Ctrl D)" aria-label="Duplicate (Ctrl D)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 5.5A1.5 1.5 0 0014.500 4H5.500A1.500 1.500 0 004 5.500v9A1.500 1.500 0 005.500 16"/></svg></button><button class="ib" type="button" data-t="front" title="Bring to the front" aria-label="Bring to the front"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V9M7 13.500l5-5 5 5M5 4h14"/></svg></button><button class="ib" type="button" data-t="lock" title="Lock" aria-label="Lock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></button><button class="ib" type="button" data-t="bin" title="Delete (Del)" aria-label="Delete (Del)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13"/></svg></button></div></div>
+  </section></aside>
+</div>
+
+<div class="popover glass efpop" id="efPop" role="dialog" aria-label="Pick an effect" tabindex="-1" hidden><div class="efg"></div></div>
+<div class="popover glass szpop" id="sizePop" role="dialog" aria-label="Canvas size" tabindex="-1" hidden>
+  <button class="btn wide" id="szMine" data-f="" data-ic="frame" type="button" hidden>Same shape as my design</button>
+  <div id="szList"></div>
+  <h4>Your own size</h4>
+  <form class="szf" id="szForm" novalidate><label><span>Width</span><input type="number" id="szW" min="64" max="4096" step="2" inputmode="numeric"></label><button class="ib" id="szSwap" type="button" aria-label="Swap width and height" title="Swap width and height"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></button><label><span>Height</span><input type="number" id="szH" min="64" max="4096" step="2" inputmode="numeric"></label><button class="btn pri" type="submit">Use</button></form>
+  <p class="note" id="szNote" role="status"></p>
+</div>
+<div class="popover glass" id="gridPop" role="dialog" aria-label="Grid and guides" tabindex="-1" hidden>
+  <div class="row check"><label for="gOn" data-ic="grid"><b>Grid lines</b></label><span class="sw"><input type="checkbox" id="gOn"><i></i></span></div>
+  <div class="gkinds" id="gKind" role="group" aria-label="Kind of grid"><button type="button" data-g="squares" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><rect class="g" x="3" y="3" width="34" height="34" rx="6"/><path class="l" d="M10 3v34M17 3v34M24 3v34M31 3v34M3 10h34M3 17h34M3 24h34M3 31h34"/></svg><span>Squares</span></button><button type="button" data-g="columns" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><rect class="g" x="3" y="3" width="34" height="34" rx="6"/><path class="b" d="M7 3h6v34H7zM17 3h6v34h-6zM27 3h6v34h-6z"/></svg><span>Columns</span></button><button type="button" data-g="thirds" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><rect class="g" x="3" y="3" width="34" height="34" rx="6"/><path class="l" d="M14.3 3v34M25.7 3v34M3 14.3h34M3 25.7h34"/></svg><span>Thirds</span></button><button type="button" data-g="golden" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><rect class="g" x="3" y="3" width="34" height="34" rx="6"/><path class="l" d="M16 3v34M24 3v34M3 16h34M3 24h34"/></svg><span>Golden</span></button><button type="button" data-g="cross" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><rect class="g" x="3" y="3" width="34" height="34" rx="6"/><path class="l" d="M20 3v34M3 20h34M4 4l32 32M36 4L4 36"/></svg><span>Centre</span></button></div>
+  <div class="row" id="gNRow"><label for="gN" id="gNLab" data-ic="gap">Squares across</label><div class="rng"><input type="range" id="gN" min="2" max="24" step="1"><span class="val" id="vGN"></span></div></div>
+  <div class="row"><span data-ic="drop">Colour</span><div class="dots" id="gCol" role="group" aria-label="Grid colour"><button type="button" data-c="#c8f135" aria-label="Lime" title="Lime" style="--c:#c8f135"></button><button type="button" data-c="#35d6ff" aria-label="Cyan" title="Cyan" style="--c:#35d6ff"></button><button type="button" data-c="#ff4fa3" aria-label="Pink" title="Pink" style="--c:#ff4fa3"></button><button type="button" data-c="#ffffff" aria-label="White" title="White" style="--c:#ffffff"></button><button type="button" data-c="#111111" aria-label="Black" title="Black" style="--c:#111111"></button></div></div>
+  <hr>
+  <div class="row check"><label for="gSnap" data-ic="magnet">Snap to lines and layers</label><span class="sw"><input type="checkbox" id="gSnap"><i></i></span></div>
+  <div class="row check"><label for="safe" data-ic="frame">Safe zone</label><span class="sw"><input type="checkbox" id="safe"><i></i></span></div>
+  <button class="btn wide" id="gLayer" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8.5 4.5L12 13 3.5 8.5zM4 13l8 4.5L20 13"/></svg>Add the grid as a layer</button>
+  <p class="note">The grid only shows while you work. Added as a layer, it is part of the video.</p>
+</div>
+
+<div class="busy" id="prog" hidden>
+  <div class="box">
+    <div class="ringp"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="#222429" stroke-width="10"/><circle id="pring" cx="75" cy="75" r="64" fill="none" stroke="#c8f135" stroke-width="10" stroke-linecap="round" stroke-dasharray="402.1" stroke-dashoffset="402.1"/></svg><b id="ppct">0%</b></div>
+    <h2 id="plabel">Rendering your video</h2>
+    <p id="pstep" hidden></p>
+    <p id="ptxt"></p>
+    <div class="tipbox">Keep this tab open while it renders.</div>
+    <button class="btn" id="bCancel" type="button">Cancel</button>
+  </div>
+</div>
+
+<div class="busy" id="done" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="box donebox">
+    <button class="ib dx" id="dClose" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <video id="rv" controls loop muted playsinline></video><img id="rvi" alt="Your finished GIF" hidden>
+    <h2 id="dTitle">Your video is ready</h2>
+    <p id="dName"></p>
+    <button class="btn pri wide" id="bSave" type="button">Save to this device</button>
+    <button class="btn wide" id="dBack" type="button">Back to editing</button>
+    <p class="note" id="dNote" role="status"></p>
+  </div>
+</div>
+
+<div hidden><div class="duo"><input type="color" id="bgTop" aria-label="Background top"><input type="color" id="bgMid" aria-label="Background middle"><input type="color" id="bgBottom" aria-label="Background bottom"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js"></script>
+<script src="device.js"></script>
+<script src="previews.js"></script>
+<script src="ring.js"></script>
+<script src="styles.js"></script>
+<script src="styles2.js"></script>
+<script src="gl.js"></script>
+<script src="packs.js"></script>
+<script src="backdrops.js"></script>
+<script src="bg.js"></script>
+<script src="scene.js"></script>
+<script src="moves.js"></script>
+<script src="motion.js"></script>
+<script src="tone.js"></script>
+<script src="effects.js"></script>
+<script src="effects2.js"></script>
+<script src="looks.js"></script>
+<script src="compose.js"></script>
+<script src="anim.js"></script>
+<script src="text.js"></script>
+<script src="presets.js"></script>
+<script src="store.js"></script>
+<script src="vision.js"></script>
+<script src="psdread.js"></script>
+<script src="pdfread.js"></script>
+<script src="plpread.js"></script>
+<script src="figread.js"></script>
+<script src="smart.js"></script>
+<script src="gif.js"></script>
+<script src="widgets.js"></script>
+<script src="ui.js"></script>
+<script src="sound.js"></script>
+<script src="finder.js"></script>
+<script src="home.js"></script>
+<script src="prefs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
