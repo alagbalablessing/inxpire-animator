@@ -1,0 +1,20 @@
+node_modules/
+/site/
+build/fonts/node_modules/
+desktop/src/app/
+desktop/out/
+android/build/
+presets/out/
+
+# private: never put these on GitHub
+android/key/
+*.jks
+*.keystore
+*.pem
+*.p12
+.env
+password.txt
+
+.DS_Store
+Thumbs.db
+__pycache__/
