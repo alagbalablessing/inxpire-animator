@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">InXpire Animator</string>
+  <color name="ground">#FF0B0C0A</color>
+  <style name="App" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/ground</item>
+    <item name="android:statusBarColor">@color/ground</item>
+    <item name="android:navigationBarColor">@color/ground</item>
+    <item name="android:colorPrimary">@color/ground</item>
+    <item name="android:colorAccent">#FFC8F135</item>
+  </style>
+</resources>

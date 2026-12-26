@@ -1,0 +1,11 @@
+// node pack.mjs linux|win32|darwin [arch]     (first: python3 ../build/build.py desktop src/app)
+import { packager } from '@electron/packager'; import { flipFuses, FuseVersion, FuseV1Options as O } from '@electron/fuses'; import path from 'node:path'; import fs from 'node:fs';
+const [platform, arch = 'x64'] = process.argv.slice(2), name = 'InXpire Animator', VER = JSON.parse(fs.readFileSync('src/package.json')).version;
+const KEEP = new Set(['en-US.pak', 'en-GB.pak', 'fr.pak', 'pt-BR.pak', 'es.pak', 'ar.pak', 'sw.pak', 'zh-CN.pak', 'hi.pak', 'de.pak']);
+const out = await packager({ dir: 'src', name, platform, arch, out: 'out', overwrite: true, asar: true, prune: false, electronVersion: '45.8.2', icon: platform === 'win32' ? 'icon/icon.ico' : 'icon/icon.icns', appBundleId: 'com.inspireddzn.inxpireanimator', appCategoryType: 'public.app-category.graphics-design', appVersion: VER, buildVersion: VER, appCopyright: 'InspiredDZN', executableName: platform === 'linux' ? 'inxpire' : name,
+  win32metadata: { CompanyName: 'InspiredDZN', FileDescription: name, ProductName: name, OriginalFilename: name + '.exe', InternalName: name },
+  extendInfo: platform === 'darwin' ? { NSHighResolutionCapable: true, CFBundleDocumentTypes: [{ CFBundleTypeName: 'InXpire project', CFBundleTypeExtensions: ['inxpire'], CFBundleTypeRole: 'Editor', LSHandlerRank: 'Owner' }, { CFBundleTypeName: 'InXpire preset', CFBundleTypeExtensions: ['inxpreset'], CFBundleTypeRole: 'Viewer', LSHandlerRank: 'Owner' }, { CFBundleTypeName: 'Design', CFBundleTypeExtensions: ['inxfig', 'psd', 'plp'], CFBundleTypeRole: 'Viewer', LSHandlerRank: 'Alternate' }] } : undefined });
+const dir = out[0], bin = platform === 'win32' ? path.join(dir, name + '.exe') : platform === 'darwin' ? path.join(dir, name + '.app') : path.join(dir, 'inxpire');
+await flipFuses(bin, { version: FuseVersion.V1, resetAdHocDarwinSignature: false, [O.RunAsNode]: false, [O.EnableNodeOptionsEnvironmentVariable]: false, [O.EnableNodeCliInspectArguments]: platform === 'linux', [O.OnlyLoadAppFromAsar]: true, [O.GrantFileProtocolExtraPrivileges]: false });
+const L = path.join(dir, 'locales'); if (fs.existsSync(L)) for (const f of fs.readdirSync(L)) if (!KEEP.has(f)) fs.unlinkSync(path.join(L, f));
+console.log(dir);

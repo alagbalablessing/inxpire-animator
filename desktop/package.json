@@ -1,0 +1,19 @@
+{
+  "name": "inxpire-animator-desktop",
+  "version": "1.0.0",
+  "description": "Packs InXpire Animator for Windows, Mac and Linux",
+  "scripts": {
+    "build": "python3 ../build/build.py desktop src/app",
+    "windows": "node pack.mjs win32 x64",
+    "mac": "node pack.mjs darwin arm64",
+    "mac-intel": "node pack.mjs darwin x64",
+    "linux": "node pack.mjs linux x64"
+  },
+  "dependencies": {
+    "@electron/asar": "^4.3.4",
+    "@electron/fuses": "^2.1.3",
+    "@electron/packager": "^20.3.1"
+  },
+  "private": true,
+  "license": "AGPL-3.0-only"
+}

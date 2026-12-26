@@ -1,0 +1,10 @@
+{
+  "name": "inxpire-animator",
+  "productName": "InXpire Animator",
+  "version": "1.0.0",
+  "description": "Turn flyers and designs into animated videos",
+  "author": "InspiredDZN",
+  "main": "main.js",
+  "private": true,
+  "license": "AGPL-3.0-only"
+}

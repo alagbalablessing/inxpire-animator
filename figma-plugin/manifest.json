@@ -1,0 +1,13 @@
+{
+  "name": "Animate with InXpire",
+  "id": "1717629004930052297",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["http://localhost:47653"],
+    "reasoning": "Hands your design to the InXpire Animator app on this same computer. Your design is not sent over the internet."
+  }
+}
