@@ -1,0 +1,10 @@
+// makes a preset file:  node pack.mjs glassfolder   (reads glassfolder.js, .json, .still.webp and .film.webp, writes out/Glass folder.inxpreset)
+import fs from 'fs'; import path from 'path'; import crypto from 'crypto'; import zlib from 'zlib'; import { fileURLToPath } from 'url';
+const here = path.dirname(fileURLToPath(import.meta.url)), KEYF = path.join(here, 'signing-key.pem'), id = process.argv[2];
+if (!fs.existsSync(KEYF)) { if (id !== 'newkey') throw new Error('signing-key.pem is missing: presets made with another key do not open in the apps that are out'); const k = crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' }); fs.writeFileSync(KEYF, k.privateKey.export({ type: 'pkcs8', format: 'pem' }), { mode: 0o600 }); }
+const key = crypto.createPrivateKey(fs.readFileSync(KEYF)); if (id === 'newkey' || id === 'pub') { console.log(crypto.createPublicKey(key).export({ type: 'spki', format: 'der' }).toString('base64')); process.exit(); }
+const f = e => path.join(here, id + e), meta = JSON.parse(fs.readFileSync(f('.json'), 'utf8')), uri = p => 'data:image/webp;base64,' + fs.readFileSync(p).toString('base64');
+let code = fs.readFileSync(f('.js'), 'utf8').replace(/^\/\/@use (\S+)$/gm, (_, n) => fs.readFileSync(path.join(here, n + '.js'), 'utf8')); new Function('K', code); code = code.split('\n').filter(l => !/^\s*\/\//.test(l)).join('\n');
+const o = { needs: 1, by: 'InspiredDZN', ...meta, code }; if (fs.existsSync(f('.still.webp'))) o.still = uri(f('.still.webp')); if (fs.existsSync(f('.film.webp'))) o.film = { n: meta.frames || 35, secs: meta.secs || 4, data: uri(f('.film.webp')) }; delete o.frames; delete o.secs;
+const body = zlib.deflateRawSync(Buffer.from(JSON.stringify(o)), { level: 9 }), sig = crypto.sign('sha256', body, { key, dsaEncoding: 'ieee-p1363' }); fs.mkdirSync(path.join(here, 'out'), { recursive: true });
+const to = path.join(here, 'out', `${meta.name}.inxpreset`); fs.writeFileSync(to, Buffer.concat([Buffer.from('INXPRE01'), sig, body])); console.log(to, Math.round(fs.statSync(to).size / 1024) + ' KB');
